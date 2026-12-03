@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <!--
-  CHAKRA SADHANA — arquivo único, sem CDN/fontes externas; gravações guiadas via Google Drive.
+  CHAKRA SADHANA — arquivo único, sem CDN/fontes externas; gravações guiadas hospedadas no GitHub.
   NOTAS DA REFATORAÇÃO
   • Tema claro/escuro: botão ☀️/🌙 no cabeçalho. Padrão = preferência do sistema; a escolha manual
     fica salva em localStorage (chave própria, não entra no backup JSON porque é preferência do aparelho).
@@ -1134,13 +1134,13 @@
       ];
 
       const CHAKRA_RECORDINGS = {
-        1: "https://drive.google.com/file/d/17iJ34RbzGu3NqpdJgWtrXdaeiyFA8Crj/preview",
-        2: "https://drive.google.com/file/d/18xoDqpZug037sGJ21NuFMtXlnqirue7U/preview",
-        3: "https://drive.google.com/file/d/1hEnd0rsF8ZJWlrjjHn8PK5eacYMnDmoL/preview",
-        4: "https://drive.google.com/file/d/1LSLQsrVvo-J_HLHphRx0xz6UDUtbb4Rl/preview",
-        5: "https://drive.google.com/file/d/1sGLrsXJ_gO_zNZDdcY7VCAVK4TAIsHK5/preview",
-        6: "https://drive.google.com/file/d/1po_wNeh0Vs5kh2hFztch3KFmRmtkO8Uk/preview",
-        7: "https://drive.google.com/file/d/1qYdv1AitNT8kykvJgkHz_aO3rqLFcJ3e/preview"
+        1: "https://raw.githubusercontent.com/rafael6barbosa/chakra-sadhana-app/main/files/Chakra_1_Raiz.mp3",
+        2: "https://raw.githubusercontent.com/rafael6barbosa/chakra-sadhana-app/main/files/Chakra_2_Sacral.mp3",
+        3: "https://raw.githubusercontent.com/rafael6barbosa/chakra-sadhana-app/main/files/Chakra_3_Plexo_Solar.mp3",
+        4: "https://raw.githubusercontent.com/rafael6barbosa/chakra-sadhana-app/main/files/Chakra_4_Coracao.mp3",
+        5: "https://raw.githubusercontent.com/rafael6barbosa/chakra-sadhana-app/main/files/Chakra_5_Garganta.mp3",
+        6: "https://raw.githubusercontent.com/rafael6barbosa/chakra-sadhana-app/main/files/Chakra_6_Terceiro_Olho.mp3",
+        7: "https://raw.githubusercontent.com/rafael6barbosa/chakra-sadhana-app/main/files/Chakra_7_Coroa.mp3"
       };
 
       /* ============================================================
@@ -1689,7 +1689,7 @@
 
             <div class="med-actions">
               <button type="button" class="btn btn-primary start-med" data-chakra-id="${c.id}">
-                ▶ Iniciar Meditação
+                Iniciar Meditação
               </button>
               <button type="button" class="btn btn-sm open-chakra-detail" data-chakra-id="${c.id}">
                 Ficha &amp; Afirmações
@@ -2267,8 +2267,9 @@
         let backgroundStarted = false;
         let backgroundStartPromise = null;
         let backgroundPausedByUser = false;
-        let backgroundPausedBySession = false;
-        let timerPaused = false;
+        const guidedRecording = new Audio(CHAKRA_RECORDINGS[c.id]);
+        guidedRecording.preload = "none";
+        guidedRecording.onerror = () => showToast("Não foi possível carregar a gravação da meditação.");
         let endAt = 0;        // instante (ms) em que a sessão termina — fonte da verdade do timer
         let lastStepSlot = 0; // janela de 45 s já usada para avançar a instrução guiada
 
@@ -2281,8 +2282,8 @@
         function updateBackgroundButton() {
           const button = document.getElementById("toggleMeditationSoundBtn");
           if (!button) return;
-          button.textContent = backgroundPausedByUser || backgroundPausedBySession ? "▶ Retomar som de fundo" :
-            backgroundStarted ? "⏸ Pausar som de fundo" : "▶ Iniciar som de fundo";
+          button.textContent = backgroundPausedByUser ? "Retomar frequência padrão" :
+            backgroundStarted ? "Pausar frequência padrão" : "Iniciar frequência padrão";
         }
 
         function updateStepText() {
@@ -2301,18 +2302,10 @@
           </div>
 
           <div class="card" style="background:var(--bg-surface);">
-            <div style="font-weight:700; margin-bottom:6px;">Som ambiente do chakra • ${freq} Hz</div>
-            <p class="section-desc">Tom contínuo suave, sintonizado na frequência selecionada para este chakra.</p>
-            <button type="button" class="btn btn-sm" id="toggleMeditationSoundBtn">▶ Iniciar som de fundo</button>
-          </div>
-
-          <div class="card" style="background:var(--bg-surface);">
-            <div style="font-weight:700; margin-bottom:6px;">Gravação e instruções da meditação</div>
+            <div style="font-weight:700; margin-bottom:6px;">Instruções da meditação</div>
             <div style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:6px;">
               Elemento: <strong>${c.element}</strong> • Glândula: <strong>${c.gland}</strong>
             </div>
-            <iframe id="guidedMeditationRecording" title="Gravação da meditação" src="${CHAKRA_RECORDINGS[c.id]}" allow="autoplay" style="width:100%; height:96px; border:0; margin-bottom:2px;"></iframe>
-            <a href="${CHAKRA_RECORDINGS[c.id]}" target="_blank" rel="noopener noreferrer" style="display:block; width:max-content; margin:0 auto 10px; font-size:0.72rem; color:var(--text-muted);">Abrir no Google Drive ↗</a>
             <div id="guidedPhaseLabel" style="font-weight:700; color:var(--accent-text); margin-bottom:4px;"></div>
             <p id="guidedStepText" style="font-size:0.92rem;"></p>
             <div style="margin-top:8px;">
@@ -2321,7 +2314,8 @@
           </div>
 
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="toggleSessionBtn">Iniciar</button>
+            <button type="button" class="btn btn-primary" id="toggleSessionBtn">Iniciar meditação guiada</button>
+            <button type="button" class="btn btn-primary" id="toggleMeditationSoundBtn">Iniciar frequência padrão</button>
             <button type="button" class="btn" id="finishSessionNowBtn">Concluir e Registrar (${minutes} min)</button>
           </div>
         `;
@@ -2346,8 +2340,6 @@
             try {
               await audioEngine.startMeditationSound(freq);
               backgroundStarted = true;
-              backgroundPausedBySession = timerPaused;
-              if (backgroundPausedByUser || timerPaused) audioEngine.pauseMeditationSound();
               updateBackgroundButton();
             } catch (err) {
               showToast(err.message || "Não foi possível iniciar o som de fundo.");
@@ -2358,12 +2350,17 @@
           return backgroundStartPromise;
         }
 
+        function playGuidedRecording() {
+          guidedRecording.play().catch(() => {
+            showToast("Não foi possível iniciar a gravação da meditação.");
+          });
+        }
+
         backgroundToggle.onclick = async () => {
           if (!backgroundStarted) {
             await startBackgroundSound();
-          } else if (backgroundPausedByUser || backgroundPausedBySession) {
+          } else if (backgroundPausedByUser) {
             backgroundPausedByUser = false;
-            backgroundPausedBySession = false;
             audioEngine.resumeMeditationSound();
           } else {
             backgroundPausedByUser = true;
@@ -2375,13 +2372,8 @@
         toggleBtn.onclick = () => {
           if (!running) {
             running = true;
-            timerPaused = false;
-            backgroundPausedBySession = false;
-            toggleBtn.textContent = "Pausar";
-            if (!backgroundStarted) startBackgroundSound();
-            else if (!backgroundPausedByUser) audioEngine.resumeMeditationSound();
-            audioEngine.playTone(freq, 1.2);
-            updateBackgroundButton();
+            toggleBtn.textContent = "Pausar meditação guiada";
+            playGuidedRecording();
             if (breathEl) breathEl.classList.add("expand");
 
             endAt = Date.now() + remainingSec * 1000;
@@ -2411,20 +2403,16 @@
               if (remainingSec <= 0) {
                 clearInterval(timerId);
                 running = false;
-                audioEngine.playTone(freq, 1.5);
                 closeModal();
                 recordCompletedSession(c.id, minutes, mode);
               }
             }, 1000);
           } else {
             running = false;
-            timerPaused = true;
-            backgroundPausedBySession = backgroundStarted;
             remainingSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000)); // congela o tempo exato na pausa
-            toggleBtn.textContent = "Retomar";
+            toggleBtn.textContent = "Retomar meditação guiada";
             clearInterval(timerId);
-            audioEngine.pauseMeditationSound();
-            updateBackgroundButton();
+            guidedRecording.pause();
             if (breathEl) breathEl.classList.remove("expand");
           }
         };
@@ -2437,8 +2425,10 @@
 
         modalPanel._cleanup = () => {
           clearInterval(timerId);
-          const guidedRecording = document.getElementById("guidedMeditationRecording");
-          if (guidedRecording) guidedRecording.src = "about:blank";
+          guidedRecording.onerror = null;
+          guidedRecording.pause();
+          guidedRecording.removeAttribute("src");
+          guidedRecording.load();
         };
 
         backdrop.classList.add("open");
