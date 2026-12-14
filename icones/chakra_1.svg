@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <g fill="none" stroke="#E53935" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    
+    <path d="M100,20 C115,40 115,50 100,55 C85,50 85,40 100,20 Z" />
+    <path d="M180,100 C160,115 150,115 145,100 C150,85 160,85 180,100 Z" />
+    <path d="M100,180 C85,160 85,150 100,145 C115,150 115,160 100,180 Z" />
+    <path d="M20,100 C40,85 50,85 55,100 C50,115 40,115 20,100 Z" />
+    
+    <circle cx="100" cy="100" r="45" />
+    
+    <rect x="68" y="68" width="64" height="64" />
+    
+    <polygon points="73,78 127,78 100,126" />
+    
+    <circle cx="100" cy="96" r="3" fill="#E53935" />
+  </g>
+</svg>
