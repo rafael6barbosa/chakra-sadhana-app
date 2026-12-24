@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T10:05:54-03:00",
+  "title": "Design System: Chakra Sadhana",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.14)",
+        "purpose": "Separação discreta para cards de conteúdo."
+      },
+      {
+        "name": "meditation-modal",
+        "value": "0 24px 64px rgba(0, 0, 0, 0.3)",
+        "purpose": "Elevação do player sobre o overlay."
+      },
+      {
+        "name": "breathing-orb",
+        "value": "0 8px 28px color-mix(in srgb, var(--chakra-color) 22%, transparent)",
+        "purpose": "Brilho localizado que acompanha o chakra da sessão."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-feedback",
+        "value": "160ms ease",
+        "purpose": "Feedback rápido de hover, fundo e borda."
+      },
+      {
+        "name": "breath-cycle",
+        "value": "4s cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Expansão lenta do círculo de respiração."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "390px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "mobile-navigation",
+        "value": "680px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Ação secundária em uma superfície de card.",
+      "html": "<button class=\"ds-btn\">Continuar</button>",
+      "css": ".ds-btn { min-height: 42px; padding: 9px 14px; border: 1px solid rgba(245,239,230,0.09); border-radius: 9px; background: #222728; color: #f3f0e9; font: 600 0.88rem Figtree, sans-serif; transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease; } .ds-btn:hover { background: #2b3031; border-color: rgba(245,239,230,0.2); } .ds-btn:focus-visible { outline: 2px solid #f0a398; outline-offset: 3px; } .ds-btn:active { transform: translateY(1px) scale(0.985); }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal da prática com acento terracota.",
+      "html": "<button class=\"ds-btn-primary\">Iniciar prática</button>",
+      "css": ".ds-btn-primary { min-height: 42px; padding: 9px 14px; border: 1px solid transparent; border-radius: 9px; background: #df786b; color: #201918; font: 700 0.88rem Figtree, sans-serif; transition: transform 160ms ease, background-color 160ms ease; } .ds-btn-primary:hover { background: color-mix(in srgb, #df786b 84%, white); } .ds-btn-primary:focus-visible { outline: 2px solid #f0a398; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(1px) scale(0.985); }"
+    },
+    {
+      "name": "Chakra Choice",
+      "kind": "button",
+      "refersTo": "custom",
+      "description": "Seleciona uma prática e mantém o nome legível.",
+      "html": "<button class=\"ds-chakra\"><span class=\"ds-dot\"></span><span>Chakra raiz</span><span class=\"ds-frequency\">396 Hz</span></button>",
+      "css": ".ds-chakra { width: 100%; min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid rgba(245,239,230,0.09); border-radius: 14px; background: #222728; color: #f3f0e9; text-align: left; font: 600 0.9rem Figtree, sans-serif; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease; } .ds-chakra:hover, .ds-chakra[aria-pressed=true] { border-color: rgba(223,120,107,0.55); background: #2b3031; } .ds-chakra:focus-visible { outline: 2px solid #f0a398; outline-offset: 3px; } .ds-chakra:active { transform: scale(0.99); } .ds-dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; background: #df786b; } .ds-frequency { margin-left: auto; color: #c1bdb5; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Compact label for a category or session state.",
+      "html": "<span class=\"ds-chip\">Em prática</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 27px; padding: 5px 10px; border: 1px solid rgba(245,239,230,0.09); border-radius: 999px; background: #1c2021; color: #c1bdb5; font: 600 0.77rem Figtree, sans-serif; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "custom",
+      "description": "Persistent navigation with a readable active state.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-btn ds-active\">Início</button><button class=\"ds-nav-btn\">Meditação</button></nav>",
+      "css": ".ds-nav { display: flex; justify-content: center; gap: 6px; padding: 9px 16px; border-bottom: 1px solid rgba(245,239,230,0.09); background: rgba(28,32,33,0.98); } .ds-nav-btn { min-height: 42px; padding: 8px 14px; border: 0; border-radius: 11px; background: transparent; color: #c1bdb5; font: 600 0.88rem Figtree, sans-serif; transition: background-color 160ms ease, color 160ms ease; } .ds-nav-btn:hover, .ds-nav-btn.ds-active { background: rgba(223,120,107,0.14); color: #f0a398; } .ds-nav-btn:focus-visible { outline: 2px solid #f0a398; outline-offset: 2px; } .ds-nav-btn:active { transform: scale(0.985); }"
+    },
+    {
+      "name": "Progress Track",
+      "kind": "custom",
+      "refersTo": "custom",
+      "description": "Shows elapsed meditation time against the selected duration.",
+      "html": "<div class=\"ds-progress\" role=\"progressbar\" aria-label=\"Progresso da meditação\" aria-valuenow=\"42\" aria-valuemin=\"0\" aria-valuemax=\"100\"><div></div></div>",
+      "css": ".ds-progress { width: 100%; height: 6px; overflow: hidden; border-radius: 999px; background: #2b3031; } .ds-progress > div { width: 42%; height: 100%; border-radius: inherit; background: #df786b; transition: width 400ms linear; }"
+    },
+    {
+      "name": "Meditation Player",
+      "kind": "custom",
+      "refersTo": "custom",
+      "description": "Breathing visual, timer, progress, and explicit session controls.",
+      "html": "<section class=\"ds-player\"><div class=\"ds-orb\" aria-hidden=\"true\"></div><p class=\"ds-timer\">08:42</p><p class=\"ds-status\">Respire com calma</p><button class=\"ds-player-action\">Pausar</button></section>",
+      "css": ".ds-player { display: grid; justify-items: center; gap: 12px; padding: 24px; border: 1px solid rgba(245,239,230,0.09); border-radius: 20px; background: #222728; color: #f3f0e9; font-family: Figtree, sans-serif; } .ds-orb { width: 142px; height: 142px; border: 1px solid rgba(223,120,107,0.72); border-radius: 50%; background: #382a2a; box-shadow: 0 8px 28px rgba(223,120,107,0.22); transition: transform 4s cubic-bezier(0.2,0.7,0.2,1); } .ds-orb:hover { transform: scale(1.04); } .ds-orb:focus-visible { outline: 2px solid #f0a398; outline-offset: 4px; } .ds-orb:active { transform: scale(0.98); } .ds-timer { margin: 0; font-size: clamp(2.6rem,7vw,3.45rem); font-variant-numeric: tabular-nums; letter-spacing: -0.045em; line-height: 1; } .ds-status { margin: 0; color: #c1bdb5; font-size: 0.84rem; } .ds-player-action { min-height: 44px; padding: 9px 16px; border: 1px solid rgba(245,239,230,0.2); border-radius: 9px; background: #1c2021; color: #f3f0e9; font: 600 0.88rem Figtree, sans-serif; } .ds-player-action:hover { background: #2b3031; } .ds-player-action:focus-visible { outline: 2px solid #f0a398; outline-offset: 3px; } .ds-player-action:active { transform: translateY(1px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Santuário cotidiano",
+    "overview": "Chakra Sadhana is a quiet, welcoming space for choosing a chakra practice, starting a guided or frequency meditation, and returning to personal progress. Warm graphite surfaces and soft terracotta create a grounded base; the selected chakra supplies a distinct semantic hue without replacing readable names or labels.\n\nThe light theme carries the same warm material character into daytime use. The interface favors clear task hierarchy, generous touch targets, and restrained depth over decorative glass, gamified dashboards, or noisy gradients.",
+    "keyCharacteristics": [
+      "Warm, near-black graphite and soft ivory surfaces.",
+      "A restrained terracotta action color with seven semantic chakra hues.",
+      "Figtree typography, softly rounded controls, and quiet tonal layering.",
+      "Responsive navigation and an immersive but functional meditation player."
+    ],
+    "rules": [
+      {
+        "name": "The Chakra Names Stay Legible Rule",
+        "body": "Chakra hues may identify selection and audio focus, but names, frequency, and state remain visible as text.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use the warm graphite/ivory surfaces and terracotta accent defined above.",
+      "Do keep chakra names and session states readable without relying on color alone.",
+      "Do preserve the responsive 1240px shell and bottom navigation on mobile.",
+      "Do retain visible keyboard focus and reduced-motion behavior."
+    ],
+    "donts": [
+      "Don't force interface copy into uppercase.",
+      "Don't use chakra hues as decoration unrelated to selection or practice.",
+      "Don't turn the home screen into a gamified metrics dashboard.",
+      "Don't use glass or glow as decoration outside the modal and breathing visual."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "17cadd06bc14a3d16643e13e65a01d6c40960ccc7bc2a22b6281e6fecdbd84b4"
+  }
+}

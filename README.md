@@ -17,18 +17,23 @@ Aplicação web para prática de meditação, equilíbrio dos sete chakras e aco
 - Rituais matinais e noturnos
 - Acompanhamento de minutos, sessões, sequências e progresso
 - Calendário mensal, desafios e trilha de aprendizagem
-- Diário reflexivo, tema claro/escuro com ícones de alternância e ajuste de escala de frequência
+- Diário reflexivo, tema claro/escuro com ícones de alternância e frequências Solfeggio fixas por chakra
 - Backup e restauração completos em JSON
 - Interface responsiva para celular, tablet e desktop
 - Textos da interface em capitalização normal, sem títulos inteiros em caixa alta
+
+## Direção visual
+
+A interface usa um tema escuro inicial, superfícies discretas e tipografia Figtree hospedada no projeto. Cada chakra mantém sua cor semântica, sempre acompanhada pelo nome e pela frequência correspondente. A tela inicial prioriza a escolha da prática; rituais, sons, histórico e métricas ficam disponíveis em seguida. O tema claro continua disponível e a preferência visual permanece salva no aparelho.
 
 ## Estado atual da meditação
 
 - **Meditação guiada:** reproduz a gravação específica do chakra e usa o conteúdo guiado associado.
 - **Frequência padrão:** reproduz o MP3 de frequência correspondente ao chakra em loop.
+- A escala de frequência permanece fixa entre 396 e 963 Hz; cada chakra mantém sua frequência Solfeggio.
+- A meditação raiz inicia selecionada em 396 Hz e oferece 9 minutos por padrão; as opções anteriores continuam disponíveis para os sete chakras.
 - O temporizador da frequência padrão usa o tempo selecionado pelo usuário; os MP3 têm aproximadamente 3 minutos e 33 segundos e podem reiniciar durante sessões mais longas.
-- Ao pausar, o áudio e o temporizador pausam. Ao retomar, ambos continuam.
-- Fechar ou concluir a sessão encerra a reprodução ativa.
+- O player oferece pausa, retomada, reinício, conclusão com registro e fechamento; fechar a janela encerra a reprodução ativa.
 
 ## Tecnologias
 

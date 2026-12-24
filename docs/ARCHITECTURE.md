@@ -60,7 +60,7 @@ Se `localStorage` estiver indisponível, o estado é mantido em memória durante
 
 ## Tema
 
-O tema inicial é aplicado no `<head>` antes da primeira pintura. `themeManager` sincroniza o tema, o ícone do botão e a meta `theme-color`.
+O tema inicial é aplicado no `<head>` antes da primeira pintura. Sem preferência salva, a primeira visita começa no tema escuro. `themeManager` sincroniza o tema, o ícone SVG do botão e a meta `theme-color`; a escolha manual continua salva separadamente.
 
 A preferência é salva separadamente em:
 
@@ -79,7 +79,9 @@ Há dois grupos principais de áudio:
 
 A meditação guiada usa o arquivo correspondente ao chakra selecionado. A frequência padrão usa o MP3 correspondente com `loop = true` e segue a duração escolhida pelo usuário; não há mais geração de frequência padrão por osciladores no player de meditação.
 
-Os arquivos podem ser referenciados pelo repositório GitHub ou pela pasta local `files/`. O navegador pode exigir uma interação inicial antes de reproduzir áudio.
+O Chakra Raiz começa em 396 Hz com 9 minutos selecionados; os outros tempos continuam disponíveis. A escala Solfeggio permanece fixa entre 396 e 963 Hz, de acordo com o chakra selecionado. O player mantém controles para pausa, retomada, reinício, conclusão com registro e fechamento, sem alterar o formato de sessão salvo.
+
+O player carrega a frequência padrão sob demanda, ao iniciar a reprodução. Em páginas servidas por HTTP, usa o arquivo relativo em `files/`; ao abrir o HTML diretamente (`file://`), usa a cópia hospedada no GitHub, pois esse contexto pode bloquear a reprodução de arquivos locais. O navegador também pode exigir uma interação inicial antes de reproduzir áudio.
 
 ## Backup
 
