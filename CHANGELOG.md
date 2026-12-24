@@ -16,6 +16,7 @@ O formato segue, em linhas gerais, o padrão [Keep a Changelog](https://keepacha
 - Diagnóstico de 14 perguntas dos sete chakras
 - Rituais matinais e noturnos
 - Meditações livres e guiadas
+- Frequência padrão por arquivos MP3 específicos de cada chakra, em loop pela duração selecionada
 - Trilha de aprendizagem e desafios
 - Diário reflexivo por chakra
 - Histórico de sessões, sequência e tempo praticado
@@ -23,3 +24,8 @@ O formato segue, em linhas gerais, o padrão [Keep a Changelog](https://keepacha
 - Tema claro e escuro
 - Gravações guiadas por chakra
 - Ajuste entre frequências Solfeggio e científicas
+
+### Alterado
+
+- Removida a geração sintetizada de frequência padrão do player de meditação
+- Interface revisada para não apresentar títulos inteiros em caixa alta

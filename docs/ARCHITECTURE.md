@@ -70,13 +70,16 @@ chakra_sadhana_theme
 
 ## Áudio
 
-Há três mecanismos de áudio:
+Há dois grupos principais de áudio:
 
-1. Sons ambientes sintetizados com osciladores e ruído pelo `audioEngine`.
-2. Frequências contínuas associadas ao chakra selecionado.
-3. Gravações MP3 carregadas pela constante `CHAKRA_RECORDINGS`.
+1. Paisagens sonoras e tons pontuais reproduzidos pelo `audioEngine`, usando HTML Audio ou Web Audio quando aplicável.
+2. Gravações da meditação:
+   - `CHAKRA_RECORDINGS`: áudio guiado específico de cada chakra.
+   - `STANDARD_FREQUENCY_RECORDINGS`: MP3 de frequência padrão correspondente a cada chakra.
 
-As gravações são referenciadas por URLs do raw GitHub. O navegador pode exigir uma interação inicial antes de reproduzir áudio.
+A meditação guiada usa o arquivo correspondente ao chakra selecionado. A frequência padrão usa o MP3 correspondente com `loop = true` e segue a duração escolhida pelo usuário; não há mais geração de frequência padrão por osciladores no player de meditação.
+
+Os arquivos podem ser referenciados pelo repositório GitHub ou pela pasta local `files/`. O navegador pode exigir uma interação inicial antes de reproduzir áudio.
 
 ## Backup
 

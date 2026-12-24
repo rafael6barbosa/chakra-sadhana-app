@@ -10,14 +10,25 @@ Aplicação web para prática de meditação, equilíbrio dos sete chakras e aco
 
 - Diagnóstico energético de 14 perguntas para os sete chakras
 - Informações, mantras, afirmações e desafios para cada chakra
-- Meditações com timer, respiração guiada e gravações específicas
-- Reprodução de som ambiente sintetizado com a Web Audio API
+- Meditação guiada com timer, respiração guiada e gravação específica de cada chakra
+- Frequência padrão em MP3 correspondente ao chakra selecionado, reproduzida em loop pelo tempo definido pelo usuário
+- Timer baseado no relógio real, com pausa e retomada
+- Paisagens sonoras e sons pontuais, com suporte da Web Audio API
 - Rituais matinais e noturnos
 - Acompanhamento de minutos, sessões, sequências e progresso
 - Calendário mensal, desafios e trilha de aprendizagem
-- Diário reflexivo, tema claro/escuro e ajuste de escala de frequência
+- Diário reflexivo, tema claro/escuro com ícones de alternância e ajuste de escala de frequência
 - Backup e restauração completos em JSON
 - Interface responsiva para celular, tablet e desktop
+- Textos da interface em capitalização normal, sem títulos inteiros em caixa alta
+
+## Estado atual da meditação
+
+- **Meditação guiada:** reproduz a gravação específica do chakra e usa o conteúdo guiado associado.
+- **Frequência padrão:** reproduz o MP3 de frequência correspondente ao chakra em loop.
+- O temporizador da frequência padrão usa o tempo selecionado pelo usuário; os MP3 têm aproximadamente 3 minutos e 33 segundos e podem reiniciar durante sessões mais longas.
+- Ao pausar, o áudio e o temporizador pausam. Ao retomar, ambos continuam.
+- Fechar ou concluir a sessão encerra a reprodução ativa.
 
 ## Tecnologias
 
@@ -63,7 +74,14 @@ chakra-sadhana-app/
 │   ├── Chakra_1_Raiz.mp3
 │   ├── Chakra_2_Sacral.mp3
 │   ├── ...
-│   └── Chakra_7_Coroa.mp3
+│   ├── Chakra_7_Coroa.mp3
+│   ├── nonenothingnowhere-396-hz-root-chakra-156263.mp3
+│   ├── nonenothingnowhere-417-hz-sacral-chakra-156264.mp3
+│   ├── nonenothingnowhere-528-hz-solar-plexus-156266.mp3
+│   ├── nonenothingnowhere-639-hz-heart-chakra-156267.mp3
+│   ├── nonenothingnowhere-741hz-throat-chakra-balancing-fostering-honest-expressions-157686.mp3
+│   ├── nonenothingnowhere-852hz-third-eye-awakening-unleashing-intuition-clairvoyance-157687.mp3
+│   └── nonenothingnowhere-963hz-crown-chakra-healing-vibrational-harmonics-for-awakening-157688.mp3
 ├── index.html
 ├── prd.md
 ├── CHANGELOG.md
@@ -77,7 +95,7 @@ chakra-sadhana-app/
 
 O progresso fica no navegador na chave `localStorage` `chakra_sadhana_v2`. A preferência visual fica separada na chave `chakra_sadhana_theme`.
 
-O projeto não envia o diário, respostas do diagnóstico ou histórico de prática para servidores. As gravações guiadas são carregadas diretamente do repositório GitHub quando iniciadas.
+O projeto não envia o diário, respostas do diagnóstico ou histórico de prática para servidores. As gravações guiadas e os MP3 de frequência padrão podem ser carregados do repositório GitHub ou da pasta local `files/` quando iniciados.
 
 - Use **Exportar** para baixar um backup JSON.
 - Use **Importar** para restaurar um backup.

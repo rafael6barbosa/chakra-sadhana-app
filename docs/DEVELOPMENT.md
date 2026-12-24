@@ -42,15 +42,16 @@ Antes de publicar, valide:
 1. Navegação pelas quatro abas
 2. Diagnóstico dos sete chakras
 3. Seleção de cada duração de meditação
-4. Timer em segundo plano
-5. Pause, resume e stop
+4. Timer em segundo plano da frequência padrão
+5. Pause, resume e stop da meditação guiada e da frequência padrão
 6. Tema claro e escuro
 7. Exportação e importação JSON
 8. Rituais da manhã e da noite
 9. Salvamento e restauração do diário
 10. Responsividade em celular e desktop
 11. Tecla `Esc` em modais
-12. Reprodução das gravações dos sete chakras
+12. Reprodução das gravações guiadas dos sete chakras
+13. Reprodução em loop dos sete MP3 de frequência padrão e término no tempo escolhido pelo usuário
 
 ## Dados locais durante testes
 
