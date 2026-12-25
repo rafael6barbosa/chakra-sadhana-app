@@ -81,7 +81,7 @@ A meditação guiada usa o arquivo correspondente ao chakra selecionado. A frequ
 
 O Chakra Raiz começa em 396 Hz com 9 minutos selecionados; os outros tempos continuam disponíveis. A escala Solfeggio permanece fixa entre 396 e 963 Hz, de acordo com o chakra selecionado. O player mantém controles para pausa, retomada, reinício, conclusão com registro e fechamento, sem alterar o formato de sessão salvo.
 
-As reflexões ficam no bloco bilingue `REFLECTIONS`, com versões em português e inglês e suas atribuições. O cartão da Home e o modal exibido ao concluir a meditação selecionam a mesma reflexão por `state.quoteIndex` e mostram o idioma ativo; o botão Fechar encerra essa etapa.
+As reflexões ficam no bloco bilingue `REFLECTIONS`, com versões em português e inglês e suas atribuições. A reflexão inicial e a próxima escolhida no cartão da Home são sorteadas sem repetir a atual. Ao concluir uma meditação, uma nova reflexão também é sorteada; o cartão da Home e o modal usam essa mesma seleção em `state.quoteIndex` e mostram o idioma ativo. O botão Fechar encerra essa etapa.
 
 O player carrega a frequência padrão sob demanda, ao iniciar a reprodução, e a repete até o fim do tempo escolhido. As gravações guiadas e as frequências são carregadas da pasta `files/` por uma URL raw do GitHub definida em `AUDIO_ASSET_BASE`. O navegador pode exigir uma interação inicial antes de reproduzir áudio. Os créditos de Rebecca Reads permanecem na tela de atribuição; a reprodução não usa o player ou a API do SoundCloud.
 
