@@ -1348,17 +1348,38 @@
     .home-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+      grid-template-areas:
+        "intro ."
+        "challenge aside"
+        "practice aside";
       align-items: start;
-      gap: 22px;
+      gap: 18px 22px;
     }
 
-    .home-primary,
     .home-aside {
       min-width: 0;
     }
 
     .home-intro {
+      grid-area: intro;
       margin: 2px 0 18px;
+    }
+
+    .home-challenge {
+      grid-area: challenge;
+    }
+
+    .home-practice {
+      grid-area: practice;
+    }
+
+    .home-aside {
+      grid-area: aside;
+      align-self: stretch;
+    }
+
+    .home-aside .chakra-picker {
+      height: 100%;
     }
 
     .home-intro h1 {
@@ -1591,6 +1612,23 @@
       background: var(--bg-card);
     }
 
+    .modal-panel.reflection-modal #modalBody {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .reflection-quote {
+      max-width: 52ch;
+      margin: 0;
+      color: var(--text-primary);
+      font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+      font-style: italic;
+      line-height: 1.55;
+      text-align: center;
+    }
+
     #modalTitle {
       font-size: 1.15rem !important;
       letter-spacing: -0.02em;
@@ -1617,10 +1655,15 @@
       min-width: 0;
       display: grid;
       justify-items: center;
+      gap: 8px;
       padding: 18px 12px;
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       background: var(--bg-surface);
+    }
+
+    .player-visual .meditation-sound-credit {
+      text-align: center;
     }
 
     .meditation-stage {
@@ -1717,8 +1760,13 @@
     .meditation-actions {
       max-width: none;
       margin: 0;
-      grid-template-columns: 1fr 1fr;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 9px;
+      padding: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      background: var(--bg-surface);
     }
 
     .meditation-actions .btn {
@@ -1739,7 +1787,6 @@
     }
 
     .meditation-actions .finish-btn {
-      grid-column: 1 / -1;
       background: transparent;
     }
 
@@ -2103,11 +2150,6 @@
 
     .chakra-detail-section .pill-row + h3 {
       margin-top: 16px;
-    }
-
-    .home-primary {
-      display: grid;
-      gap: 18px;
     }
 
     .home-intro {
@@ -2618,13 +2660,28 @@
       background: var(--bg-surface);
     }
 
-    .meditation-actions .finish-btn {
-      grid-column: 1 / -1;
+    @media (max-width: 680px) and (min-aspect-ratio: 16 / 9) {
+      .meditation-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 900px) {
       .home-layout {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "intro"
+          "challenge"
+          "practice"
+          "aside";
+      }
+
+      .home-aside {
+        align-self: start;
+      }
+
+      .home-aside .chakra-picker {
+        height: auto;
       }
 
       .med-meta-item:nth-child(even) {
@@ -2707,6 +2764,40 @@
         padding: 14px;
       }
     }
+
+    .header-actions [data-tab="attribution"].active {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .meditation-sound-credit {
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+    }
+
+    .attribution-list {
+      display: grid;
+      gap: var(--space-md);
+      max-width: 720px;
+    }
+
+    .attribution-item {
+      display: grid;
+      gap: 8px;
+    }
+
+    .attribution-item p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .attribution-item a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
   </style>
 </head>
 <body>
@@ -2724,6 +2815,7 @@
         </button>
         <button type="button" class="btn btn-sm" id="exportJsonBtn" title="Exportar backup em JSON">Exportar</button>
         <button type="button" class="btn btn-sm" id="importJsonBtn" title="Importar backup em JSON">Importar</button>
+        <button type="button" class="btn btn-sm" id="attributionTabBtn" data-tab="attribution">Atribuição</button>
         <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
       </div>
     </header>
@@ -2786,9 +2878,31 @@
         ["Importar backup em JSON", "Import JSON backup"],
         ["Exportar", "Export"],
         ["Importar", "Import"],
+        ["Atribuição", "Attribution"],
         ["Início", "Home"],
         ["Jornada", "Journey"],
         ["Meditação", "Meditation"],
+        ["Meditação Estimulada", "Stimulated Meditation"],
+        ["Reproduzir Meditação Estimulada", "Play Stimulated Meditation"],
+        ["Pausar Meditação Estimulada", "Pause Stimulated Meditation"],
+        ["Retomar Meditação Estimulada", "Resume Stimulated Meditation"],
+        ["Music by Rebecca Reads", "Music by Rebecca Reads"],
+        ["Não foi possível carregar o áudio de frequência. Verifique a conexão e tente novamente.", "Could not load frequency audio. Check your connection and try again."],
+        ["Créditos das músicas e dos recursos visuais usados no Chakra Sadhana.", "Credits for the music and visual resources used in Chakra Sadhana."],
+        ["Música de meditação", "Meditation music"],
+        ["Faixas por chakra no SoundCloud:", "SoundCloud tracks by chakra:"],
+        ["Escolha uma duração e inicie a gravação guiada ou a meditação estimulada.", "Choose a duration and start the guided recording or stimulated meditation."],
+        ["Ícones da interface", "Interface icons"],
+        ["Ícones gerados por Gemini.", "Icons generated by Gemini."],
+        ["Ícones de menu", "Menu icons"],
+        ["Ícones SVG inline criados para o projeto, sem biblioteca externa.", "Custom inline SVG icons created for this project; no external icon library is used."],
+        ["Raiz", "Root"],
+        ["Sacral", "Sacral"],
+        ["Plexo solar", "Solar plexus"],
+        ["Cardíaco", "Heart"],
+        ["Laríngeo", "Throat"],
+        ["Terceiro olho", "Third eye"],
+        ["Coronário", "Crown"],
         ["Navegação principal", "Main navigation"],
         ["Fechar", "Close"],
         ["DESAFIO ATIVO", "ACTIVE CHALLENGE"],
@@ -2883,13 +2997,13 @@
         ["Elemento:", "Element:"],
         ["Glândula:", "Gland:"],
         ["Próxima instrução", "Next step"],
-        ["Iniciar meditação guiada", "Start guided meditation"],
+        ["Meditação Guiada", "Guided Meditation"],
+        ["Reflexão após a meditação", "Reflection after meditation"],
         ["Pausar meditação guiada", "Pause guided meditation"],
         ["Retomar meditação guiada", "Resume guided meditation"],
-        ["Iniciar frequência padrão", "Start reference tone"],
-        ["Pausar frequência padrão", "Pause reference tone"],
-        ["Retomar frequência padrão", "Resume reference tone"],
-        ["Concluir e Registrar (", "Finish and Save ("],
+        ["Meditação Estimulada em andamento", "Stimulated Meditation in progress"],
+        ["Meditação Estimulada pausada", "Stimulated Meditation paused"],
+        ["Concluir e registrar tempo (", "Finish and save time ("],
         [" min)", " min)"],
         ["Inspire / Expire", "Breathe in / Breathe out"],
         ["Inspire", "Breathe in"],
@@ -2903,7 +3017,6 @@
         ["Não foi possível carregar a gravação da meditação.", "Could not load the meditation recording."],
         ["Não foi possível iniciar a gravação da meditação.", "Could not start the meditation recording."],
         ["Não foi possível iniciar o som de fundo.", "Could not start the background sound."],
-        ["Não foi possível iniciar a frequência padrão. Verifique a conexão e tente novamente.", "Could not start the standard frequency. Check your connection and try again."],
         ["Não foi possível iniciar o áudio ambiente.", "Could not start the ambient audio."],
         ["Não foi possível reproduzir o áudio.", "Could not play the audio."],
         ["Som ambiente pausado.", "Ambient sound paused."],
@@ -3343,10 +3456,9 @@
         ["Sua prática está pronta quando você estiver.", "Your practice is ready when you are."],
         ["Reiniciar", "Restart"],
         ["Reiniciar meditação", "Restart meditation"],
-        ["Concluir e registrar (", "Finish and save ("],
+        ["Concluir e registrar tempo (", "Finish and save time ("],
         ["Pausar", "Pause"],
         ["Prática guiada ou sonora", "Guided or sound-based practice"],
-        ["Escolha uma duração e inicie a gravação guiada ou a frequência do chakra. A frequência padrão continua em loop pelo tempo escolhido.", "Choose a duration and start the guided recording or chakra frequency. The standard frequency loops for the duration you select."],
         ["Sua primeira prática aparecerá aqui.", "Your first practice will appear here."],
         ["Traços em equilíbrio", "Balanced traits"],
         ["Sinais físicos", "Physical signs"],
@@ -3817,8 +3929,7 @@
         6: `${AUDIO_ASSET_BASE}Chakra_6_Terceiro_Olho.mp3`,
         7: `${AUDIO_ASSET_BASE}Chakra_7_Coroa.mp3`
       };
-
-      const STANDARD_FREQUENCY_RECORDINGS = {
+      const CHAKRA_FREQUENCY_TRACKS = {
         1: `${AUDIO_ASSET_BASE}nonenothingnowhere-396-hz-root-chakra-156263.mp3`,
         2: `${AUDIO_ASSET_BASE}nonenothingnowhere-417-hz-sacral-chakra-156264.mp3`,
         3: `${AUDIO_ASSET_BASE}nonenothingnowhere-528-hz-solar-plexus-156266.mp3`,
@@ -4245,6 +4356,19 @@
         },
       };
 
+      function updateStimulatedButton(isPlaying, label = isPlaying
+        ? "Pausar Meditação Estimulada"
+        : "Meditação Estimulada") {
+        const button = document.getElementById("toggleMeditationSoundBtn");
+        if (!button) return;
+        button.classList.toggle("playing", isPlaying);
+        button.setAttribute("aria-pressed", String(isPlaying));
+        button.textContent = localizeText(label);
+        button.setAttribute("aria-label", localizeText(label === "Meditação Estimulada"
+          ? "Reproduzir Meditação Estimulada"
+          : label));
+      }
+
       /** Registra sessão concluída: soma minutos/nível do chakra, atualiza desafio e streak, salva e redesenha. */
       function recordCompletedSession(chakraId, minutes, mode) {
         const safeMin = Math.max(1, Math.round(Number(minutes) || 5));
@@ -4354,39 +4478,37 @@
 
         return `
           <div class="home-layout">
-            <div class="home-primary">
-              <section class="home-intro">
-                <h1>Encontre seu centro.</h1>
-                <p>Um momento de presença, no seu ritmo. Escolha um chakra e comece a prática de hoje.</p>
-              </section>
+            <section class="home-intro">
+              <h1>Encontre seu centro.</h1>
+              <p>Um momento de presença, no seu ritmo. Escolha um chakra e comece a prática de hoje.</p>
+            </section>
 
-              <section class="home-challenge" style="--chakra-color:${focusChakra.color}">
-                <div class="home-challenge-heading">
-                  <div>
-                    <h2>${getChakraLabel(focusChakra)}</h2>
-                    <p>${activeChallenge.title} · dia ${state.challengeDay} de ${activeChallenge.days}</p>
-                  </div>
-                  <span class="challenge-percent">${challengePct}%</span>
+            <section class="home-challenge" style="--chakra-color:${focusChakra.color}">
+              <div class="home-challenge-heading">
+                <div>
+                  <h2>${getChakraLabel(focusChakra)}</h2>
+                  <p>${activeChallenge.title} · dia ${state.challengeDay} de ${activeChallenge.days}</p>
                 </div>
-                <div class="progress-track" role="progressbar" aria-label="Progresso do desafio" aria-valuenow="${challengePct}" aria-valuemin="0" aria-valuemax="100">
-                  <div class="progress-fill" style="width:${challengePct}%"></div>
-                </div>
-                <div class="home-challenge-meta">
-                  <span>Mantra <strong data-preserve-case>${focusChakra.mantra}</strong></span>
-                  <span>${getChakraFreq(focusChakra)} Hz</span>
-                </div>
-              </section>
+                <span class="challenge-percent">${challengePct}%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Progresso do desafio" aria-valuenow="${challengePct}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" style="width:${challengePct}%"></div>
+              </div>
+              <div class="home-challenge-meta">
+                <span>Mantra <strong data-preserve-case>${focusChakra.mantra}</strong></span>
+                <span>${getChakraFreq(focusChakra)} Hz</span>
+              </div>
+            </section>
 
-              <section class="home-practice">
-                <div class="section-heading">
-                  <div>
-                    <h2>Medite com ${getChakraLabel(practiceChakra)}</h2>
-                  </div>
-                  <span class="frequency-tag">${getChakraFreq(practiceChakra)} Hz</span>
+            <section class="home-practice">
+              <div class="section-heading">
+                <div>
+                  <h2>Medite com ${getChakraLabel(practiceChakra)}</h2>
                 </div>
-                <div class="meditation-list">${renderMeditationCard(practiceChakra)}</div>
-              </section>
-            </div>
+                <span class="frequency-tag">${getChakraFreq(practiceChakra)} Hz</span>
+              </div>
+              <div class="meditation-list">${renderMeditationCard(practiceChakra)}</div>
+            </section>
 
             <aside class="home-aside">
               <section class="chakra-picker">
@@ -4751,10 +4873,43 @@
         return `
           <section class="page-intro">
             <h1>Meditação · escolha seu chakra</h1>
-            <p>Escolha uma duração e inicie a gravação guiada ou a frequência do chakra. A frequência padrão continua em loop pelo tempo escolhido.</p>
+            <p>Escolha uma duração e inicie a gravação guiada ou a meditação estimulada.</p>
           </section>
           <div class="meditation-list meditation-collection" id="meditationScrollList">
             ${CHAKRAS_CATALOG.map((c) => renderMeditationCard(c)).join("")}
+          </div>
+        `;
+      }
+
+      function renderAttributionView() {
+        return `
+          <section class="page-intro">
+            <h1>Atribuição</h1>
+            <p>Créditos das músicas e dos recursos visuais usados no <span data-preserve-case>Chakra Sadhana</span>.</p>
+          </section>
+          <div class="attribution-list">
+            <article class="card attribution-item">
+              <h2 class="section-title">Música de meditação</h2>
+              <p><span data-preserve-case>Chakra meditation music provided by Rebecca Reads Recordings</span> <span data-preserve-case>(via </span><a href="https://on.soundcloud.com/ey9hf434WiHEboOzIE" target="_blank" rel="noopener noreferrer" data-preserve-case>SoundCloud</a>).</p>
+              <p>Faixas por chakra no <span data-preserve-case>SoundCloud</span>:</p>
+              <ul class="attribution-tracks">
+                <li>Raiz: <a href="https://soundcloud.com/readsrecordings/root-chakra-singing-bowls-note-c" target="_blank" rel="noopener noreferrer" data-preserve-case>Root Chakra Singing Bowls Note C</a></li>
+                <li>Sacral: <a href="https://soundcloud.com/readsrecordings/sacral-chakra-note-d-shakti-mudra-theta-wave-binaural-beats" target="_blank" rel="noopener noreferrer" data-preserve-case>Sacral Chakra Note D · Shakti Mudra · Theta Wave Binaural Beats</a></li>
+                <li>Plexo solar: <a href="https://soundcloud.com/readsrecordings/solar-plexus-chakra-note-e-alpha-wave-healing-meditation-music" target="_blank" rel="noopener noreferrer" data-preserve-case>Solar Plexus Chakra Note E · Alpha Wave Healing Meditation Music</a></li>
+                <li>Cardíaco: <a href="https://soundcloud.com/readsrecordings/heart-chakra-note-f-anahata-alpha-wave-healing-meditation-music" target="_blank" rel="noopener noreferrer" data-preserve-case>Heart Chakra Note F · Anahata · Alpha Wave Healing Meditation Music</a></li>
+                <li>Laríngeo: <a href="https://soundcloud.com/readsrecordings/throat-chakra-note-g-vishuddha-alpha-wave-healing-meditation-music" target="_blank" rel="noopener noreferrer" data-preserve-case>Throat Chakra Note G · Vishuddha · Alpha Wave Healing Meditation Music</a></li>
+                <li>Terceiro olho: <a href="https://soundcloud.com/readsrecordings/third-eye-chakra-note-a-ajna-beta-wave-healing-meditation-music" target="_blank" rel="noopener noreferrer" data-preserve-case>Third Eye Chakra Note A · Ajna · Beta Wave Healing Meditation Music</a></li>
+                <li>Coronário: <a href="https://soundcloud.com/readsrecordings/crown-chakra-note-b" target="_blank" rel="noopener noreferrer" data-preserve-case>Crown Chakra Note B</a></li>
+              </ul>
+            </article>
+            <article class="card attribution-item">
+              <h2 class="section-title">Ícones da interface</h2>
+              <p>Ícones gerados por <span data-preserve-case>Gemini</span>.</p>
+            </article>
+            <article class="card attribution-item">
+              <h2 class="section-title">Ícones de menu</h2>
+              <p>Ícones <span data-preserve-case>SVG</span> inline criados para o projeto, sem biblioteca externa.</p>
+            </article>
           </div>
         `;
       }
@@ -4903,42 +5058,42 @@
         let remainingSec = totalSec;
         let running = false;
         let sessionStarted = false;
+        let meditationCompleted = false;
         let guidedDurationSec = 0;
         let timerId = null;
         let stepIdx = 0;
-        let backgroundStarted = false;
-        let backgroundStartPromise = null;
-        let backgroundPausedByUser = false;
-        let standardSelected = false;
-        let standardSessionStarted = false;
-        let standardTimerRunning = false;
-        let standardTimerId = null;
-        let standardEndAt = 0;
+        let stimulatedSelected = false;
+        let stimulatedSessionStarted = false;
+        let stimulatedTimerRunning = false;
+        let stimulatedAudioPlaying = false;
+        let stimulatedErrorReported = false;
+        let stimulatedTimerId = null;
+        let stimulatedEndAt = 0;
         const guidedRecording = new Audio(CHAKRA_RECORDINGS[c.id]);
         guidedRecording.preload = "metadata";
         guidedRecording.onerror = () => showToast("Não foi possível carregar a gravação da meditação.");
-        const standardRecording = new Audio();
-        standardRecording.preload = "none";
-        standardRecording.loop = true;
-        standardRecording.onerror = () => showToast("Não foi possível iniciar a frequência padrão. Verifique a conexão e tente novamente.");
+        const stimulatedAudio = new Audio(CHAKRA_FREQUENCY_TRACKS[c.id]);
+        stimulatedAudio.preload = "none";
+        stimulatedAudio.loop = true;
+        stimulatedAudio.onerror = () => handleStimulatedError();
         let endAt = 0;        // instante (ms) em que a sessão termina — fonte da verdade do timer
         let lastStepSlot = 0; // janela de 45 s já usada para avançar a instrução guiada
 
         guidedRecording.addEventListener("loadedmetadata", () => {
           if (!Number.isFinite(guidedRecording.duration) || guidedRecording.duration <= 0) return;
           guidedDurationSec = Math.max(1, Math.round(guidedRecording.duration));
-          if (!sessionStarted && !standardSelected) {
+          if (!sessionStarted && !stimulatedSelected) {
             totalSec = guidedDurationSec;
             remainingSec = guidedDurationSec;
             const timerEl = bodyEl.querySelector("#playerTimer");
             if (timerEl) timerEl.textContent = fmtTime(remainingSec);
             const finishBtn = document.getElementById("finishSessionNowBtn");
-            if (finishBtn) finishBtn.textContent = normalizeUiCase(`Concluir e registrar (${Math.max(1, Math.round(guidedDurationSec / 60))} min)`);
+            if (finishBtn) finishBtn.textContent = normalizeUiCase(`Concluir e registrar tempo (${Math.max(1, Math.round(guidedDurationSec / 60))} min)`);
           }
         });
 
         function getSessionMinutes() {
-          if (standardSelected) {
+          if (stimulatedSelected) {
             return Math.max(1, Math.round(totalSec / 60));
           }
           return guidedDurationSec > 0
@@ -4946,12 +5101,20 @@
             : minutes;
         }
 
+        function completeMeditationSession() {
+          if (meditationCompleted) return;
+          meditationCompleted = true;
+          const completedMinutes = getSessionMinutes();
+          const modalSize = modalPanel.getBoundingClientRect();
+          clearAllModalTimers();
+          recordCompletedSession(c.id, completedMinutes, mode);
+          openMeditationReflectionModal(modalSize);
+        }
+
         guidedRecording.addEventListener("ended", () => {
           if (!running) return;
-          clearInterval(timerId);
           running = false;
-          closeModal();
-          recordCompletedSession(c.id, getSessionMinutes(), mode);
+          completeMeditationSession();
         });
 
         async function waitForGuidedDuration() {
@@ -4969,20 +5132,13 @@
           return `${m}:${s}`;
         }
 
-        function updateBackgroundButton() {
-          const button = document.getElementById("toggleMeditationSoundBtn");
-          if (!button) return;
-          button.textContent = localizeText(backgroundPausedByUser ? "Retomar frequência padrão" :
-            backgroundStarted ? "Pausar frequência padrão" : "Iniciar frequência padrão");
-          button.setAttribute("aria-pressed", String(standardTimerRunning));
-        }
-
         bodyEl.innerHTML = `
           <div class="meditation-player" style="--chakra-color:${c.color};">
             <section class="player-visual">
               <div class="meditation-stage">
                 <div class="breath-circle" id="breathCircle" aria-hidden="true"></div>
               </div>
+              <span class="meditation-sound-credit" data-preserve-case>Music by Rebecca Reads</span>
             </section>
             <section class="player-controls">
               <p class="player-controls-copy">Acomode-se, solte os ombros e permita que a respiração encontre um ritmo confortável.</p>
@@ -4991,13 +5147,13 @@
               <div class="meditation-progress" role="progressbar" aria-label="Progresso da meditação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div id="meditationProgress"></div>
               </div>
-              <div class="meditation-actions">
-                <button type="button" class="btn btn-primary" id="toggleSessionBtn" aria-pressed="false">Iniciar meditação guiada</button>
-                <button type="button" class="btn frequency-btn" id="toggleMeditationSoundBtn" aria-pressed="false">Iniciar frequência padrão</button>
-                <button type="button" class="btn restart-btn" id="restartSessionBtn" aria-label="Reiniciar meditação">Reiniciar</button>
-                <button type="button" class="btn finish-btn" id="finishSessionNowBtn">Concluir e registrar (${minutes} min)</button>
-              </div>
             </section>
+            <div class="meditation-actions">
+              <button type="button" class="btn" id="toggleSessionBtn" aria-pressed="false" data-preserve-case>${localizeText("Meditação Guiada")}</button>
+              <button type="button" class="btn frequency-btn" id="toggleMeditationSoundBtn" aria-pressed="false" data-preserve-case>Meditação Estimulada</button>
+              <button type="button" class="btn restart-btn" id="restartSessionBtn" aria-label="Reiniciar meditação">Reiniciar</button>
+              <button type="button" class="btn finish-btn" id="finishSessionNowBtn">Concluir e registrar tempo (${minutes} min)</button>
+            </div>
           </div>
         `;
         localizeDOM(document.getElementById("modalPanel"));
@@ -5005,6 +5161,12 @@
         const toggleBtn = document.getElementById("toggleSessionBtn");
         const breathEl = document.getElementById("breathCircle");
         const backgroundToggle = document.getElementById("toggleMeditationSoundBtn");
+        function updateGuidedButton(isPlaying, label) {
+          toggleBtn.classList.toggle("btn-primary", isPlaying);
+          toggleBtn.setAttribute("aria-pressed", String(isPlaying));
+          toggleBtn.textContent = localizeText(label);
+        }
+        updateStimulatedButton(false);
 
         function setBreathPhase(expanding) {
           if (!breathEl) return;
@@ -5021,66 +5183,45 @@
           progress.setAttribute("aria-valuenow", String(pct));
         }
 
-        function pauseStandardTimer() {
-          if (!standardTimerRunning) return;
-          remainingSec = Math.max(0, Math.ceil((standardEndAt - Date.now()) / 1000));
-          standardTimerRunning = false;
-          clearInterval(standardTimerId);
+        function pauseStimulatedTimer() {
+          if (!stimulatedTimerRunning) return;
+          remainingSec = Math.max(0, Math.ceil((stimulatedEndAt - Date.now()) / 1000));
+          stimulatedTimerRunning = false;
+          clearInterval(stimulatedTimerId);
           if (breathEl) breathEl.classList.remove("expand");
         }
 
-        function startStandardTimer() {
-          clearInterval(standardTimerId);
-          standardTimerRunning = true;
-          standardEndAt = Date.now() + remainingSec * 1000;
-          standardTimerId = setInterval(() => {
-            remainingSec = Math.max(0, Math.ceil((standardEndAt - Date.now()) / 1000));
+        function startStimulatedTimer() {
+          if (stimulatedTimerRunning) return;
+          stimulatedTimerRunning = true;
+          stimulatedEndAt = Date.now() + remainingSec * 1000;
+          stimulatedTimerId = setInterval(() => {
+            remainingSec = Math.max(0, Math.ceil((stimulatedEndAt - Date.now()) / 1000));
             const tEl = bodyEl.querySelector("#playerTimer");
             if (tEl) tEl.textContent = fmtTime(remainingSec);
             const progressEl = bodyEl.querySelector("#meditationProgress");
             if (progressEl) progressEl.style.width = `${Math.min(100, ((totalSec - remainingSec) / totalSec) * 100)}%`;
             updateProgressValue();
             const statusEl = bodyEl.querySelector("#meditationStatus");
-            if (statusEl) statusEl.textContent = localizeText("Frequência padrão em andamento");
+            if (statusEl) statusEl.textContent = localizeText("Meditação Estimulada em andamento");
             if (breathEl && remainingSec % 4 === 0) {
               setBreathPhase(!breathEl.classList.contains("expand"));
             }
             if (remainingSec <= 0) {
-              clearInterval(standardTimerId);
-              standardTimerRunning = false;
-              closeModal();
-              recordCompletedSession(c.id, Math.max(1, Math.round(totalSec / 60)), "guided");
+              clearInterval(stimulatedTimerId);
+              stimulatedTimerRunning = false;
+              stimulatedAudio.pause();
+              completeMeditationSession();
             }
           }, 250);
         }
 
-        function renderStandardTimer() {
+        function renderSessionTimer() {
           const timerEl = bodyEl.querySelector("#playerTimer");
           if (timerEl) timerEl.textContent = fmtTime(remainingSec);
           const progressEl = bodyEl.querySelector("#meditationProgress");
           if (progressEl) progressEl.style.width = `${Math.min(100, ((totalSec - remainingSec) / totalSec) * 100)}%`;
           updateProgressValue();
-        }
-
-        function startBackgroundSound() {
-          if (backgroundStartPromise) return backgroundStartPromise;
-          if (!standardRecording.hasAttribute("src")) {
-            standardRecording.src = STANDARD_FREQUENCY_RECORDINGS[c.id];
-          }
-          backgroundStartPromise = (async () => {
-            try {
-              await standardRecording.play();
-              backgroundStarted = true;
-              updateBackgroundButton();
-              return true;
-            } catch {
-              showToast("Não foi possível iniciar a frequência padrão. Verifique a conexão e tente novamente.");
-              return false;
-            } finally {
-              backgroundStartPromise = null;
-            }
-          })();
-          return backgroundStartPromise;
         }
 
         function playGuidedRecording() {
@@ -5089,43 +5230,83 @@
           });
         }
 
+        function handleStimulatedPlay() {
+          stimulatedSelected = true;
+          if (running) {
+            running = false;
+            remainingSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+            clearInterval(timerId);
+            guidedRecording.pause();
+            updateGuidedButton(false, "Meditação Guiada");
+          }
+          startStimulatedTimer();
+        }
+
+        function handleStimulatedPause() {
+          pauseStimulatedTimer();
+          updateStimulatedButton(false, stimulatedSelected && stimulatedSessionStarted
+            ? "Retomar Meditação Estimulada"
+            : "Meditação Estimulada");
+          const statusEl = bodyEl.querySelector("#meditationStatus");
+          if (statusEl) {
+            statusEl.textContent = localizeText(stimulatedSessionStarted
+              ? "Meditação Estimulada pausada"
+              : "Sua prática está pronta quando você estiver.");
+          }
+        }
+
+        function handleStimulatedError() {
+          if (stimulatedErrorReported) return;
+          stimulatedErrorReported = true;
+          pauseStimulatedTimer();
+          stimulatedAudioPlaying = false;
+          stimulatedSelected = false;
+          updateStimulatedButton(false, "Meditação Estimulada");
+          const message = "Não foi possível carregar o áudio de frequência. Verifique a conexão e tente novamente.";
+          const statusEl = bodyEl.querySelector("#meditationStatus");
+          if (statusEl) statusEl.textContent = localizeText(message);
+          showToast(message);
+        }
+
+        stimulatedAudio.onplay = () => {
+          stimulatedAudioPlaying = true;
+          updateStimulatedButton(true);
+          handleStimulatedPlay();
+        };
+        stimulatedAudio.onpause = () => {
+          stimulatedAudioPlaying = false;
+          updateStimulatedButton(false);
+          handleStimulatedPause();
+        };
+
         const restartBtn = document.getElementById("restartSessionBtn");
         restartBtn.onclick = async () => {
+          const restartStimulated = stimulatedSelected;
           clearInterval(timerId);
-          clearInterval(standardTimerId);
+          clearInterval(stimulatedTimerId);
           running = false;
-          standardTimerRunning = false;
+          stimulatedTimerRunning = false;
           guidedRecording.pause();
           guidedRecording.currentTime = 0;
-          if (standardRecording.hasAttribute("src")) {
-            standardRecording.pause();
-            standardRecording.currentTime = 0;
-          }
-          backgroundStarted = false;
-          backgroundPausedByUser = false;
-          backgroundToggle.classList.remove("playing");
-          toggleBtn.textContent = localizeText("Iniciar meditação guiada");
-          toggleBtn.setAttribute("aria-pressed", "false");
+          stimulatedAudio.pause();
+          stimulatedAudio.currentTime = 0;
+          updateStimulatedButton(false);
+          updateGuidedButton(false, "Meditação Guiada");
           stepIdx = 0;
           lastStepSlot = 0;
 
-          if (standardSelected) {
+          if (restartStimulated) {
             totalSec = Math.max(60, Number(minutes || 10) * 60);
             remainingSec = totalSec;
-            standardSessionStarted = false;
-            renderStandardTimer();
-            if (!await startBackgroundSound()) {
-              const statusEl = bodyEl.querySelector("#meditationStatus");
-              if (statusEl) statusEl.textContent = localizeText("Sua prática está pronta quando você estiver.");
-              updateBackgroundButton();
-              return;
-            }
-            standardSessionStarted = true;
-            startStandardTimer();
-            updateBackgroundButton();
+            stimulatedSessionStarted = false;
+            renderSessionTimer();
+            stimulatedSelected = true;
+            stimulatedErrorReported = false;
+            stimulatedAudio.play().catch(() => handleStimulatedError());
             return;
           }
 
+          stimulatedSelected = false;
           sessionStarted = false;
           try {
             await waitForGuidedDuration();
@@ -5135,68 +5316,42 @@
           }
           totalSec = guidedDurationSec;
           remainingSec = totalSec;
-          renderStandardTimer();
+          renderSessionTimer();
           toggleBtn.click();
         };
 
-        backgroundToggle.onclick = async () => {
+        backgroundToggle.onclick = () => {
+          updateGuidedButton(false, "Meditação Guiada");
           if (running) {
             running = false;
             remainingSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
             clearInterval(timerId);
             guidedRecording.pause();
-            toggleBtn.textContent = localizeText("Retomar meditação guiada");
-            toggleBtn.setAttribute("aria-pressed", "false");
             if (breathEl) breathEl.classList.remove("expand");
           }
 
-          standardSelected = true;
-
-          if (standardTimerRunning) {
-            pauseStandardTimer();
-            if (backgroundStarted) standardRecording.pause();
-            backgroundPausedByUser = true;
-          } else {
-            if (!await startBackgroundSound()) {
-              const statusEl = bodyEl.querySelector("#meditationStatus");
-              if (statusEl) {
-                statusEl.textContent = localizeText(standardSessionStarted
-                  ? "Frequência padrão pausada"
-                  : "Sua prática está pronta quando você estiver.");
-              }
-              updateBackgroundButton();
-              return;
-            }
-
-            if (!standardSessionStarted) {
-              totalSec = Math.max(60, Number(minutes || 10) * 60);
-              remainingSec = totalSec;
-              standardSessionStarted = true;
-              renderStandardTimer();
-            }
-            startStandardTimer();
-            backgroundPausedByUser = false;
+          if (stimulatedAudioPlaying) {
+            stimulatedAudio.pause();
+            return;
           }
 
-          const finishBtn = document.getElementById("finishSessionNowBtn");
-          if (finishBtn) finishBtn.textContent = normalizeUiCase(`Concluir e registrar (${minutes} min)`);
-
-          backgroundToggle.classList.toggle("playing", standardTimerRunning && backgroundStarted);
-
-          const statusEl = bodyEl.querySelector("#meditationStatus");
-          if (statusEl) statusEl.textContent = localizeText(standardTimerRunning ? "Frequência padrão em andamento" : "Frequência padrão pausada");
-          updateBackgroundButton();
+          stimulatedSelected = true;
+          if (!stimulatedSessionStarted) {
+            totalSec = Math.max(60, Number(minutes || 10) * 60);
+            remainingSec = totalSec;
+            stimulatedSessionStarted = true;
+            renderSessionTimer();
+          }
+          stimulatedErrorReported = false;
+          stimulatedAudio.play().catch(() => handleStimulatedError());
         };
 
         toggleBtn.onclick = async () => {
           if (!running) {
-            if (standardTimerRunning) {
-              pauseStandardTimer();
-              if (backgroundStarted) standardRecording.pause();
-              backgroundPausedByUser = true;
-              updateBackgroundButton();
-            }
-            standardSelected = false;
+            if (stimulatedTimerRunning) pauseStimulatedTimer();
+            if (stimulatedAudioPlaying) stimulatedAudio.pause();
+            stimulatedSelected = false;
+            updateStimulatedButton(false, "Meditação Estimulada");
             try {
               await waitForGuidedDuration();
             } catch (err) {
@@ -5209,8 +5364,7 @@
               sessionStarted = true;
             }
             running = true;
-            toggleBtn.textContent = localizeText("Pausar meditação guiada");
-            toggleBtn.setAttribute("aria-pressed", "true");
+            updateGuidedButton(true, "Pausar meditação guiada");
             playGuidedRecording();
             if (breathEl) breathEl.classList.add("expand");
 
@@ -5244,15 +5398,13 @@
               if (remainingSec <= 0) {
                 clearInterval(timerId);
                 running = false;
-                closeModal();
-                recordCompletedSession(c.id, getSessionMinutes(), mode);
+                completeMeditationSession();
               }
             }, 1000);
           } else {
             running = false;
             remainingSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000)); // congela o tempo exato na pausa
-            toggleBtn.textContent = localizeText("Retomar meditação guiada");
-            toggleBtn.setAttribute("aria-pressed", "false");
+            updateGuidedButton(false, "Retomar meditação guiada");
             clearInterval(timerId);
             guidedRecording.pause();
             if (breathEl) breathEl.classList.remove("expand");
@@ -5260,20 +5412,20 @@
         };
 
         document.getElementById("finishSessionNowBtn").onclick = () => {
-          clearInterval(timerId);
-          closeModal();
-          recordCompletedSession(c.id, getSessionMinutes(), mode);
+          completeMeditationSession();
         };
 
         modalPanel._cleanup = () => {
           clearInterval(timerId);
-          clearInterval(standardTimerId);
+          clearInterval(stimulatedTimerId);
+          stimulatedAudio.onplay = null;
+          stimulatedAudio.onpause = null;
+          stimulatedAudio.onerror = null;
+          stimulatedAudio.pause();
+          stimulatedAudio.removeAttribute("src");
+          stimulatedAudio.load();
           modalPanel.classList.remove("meditation-modal");
           guidedRecording.onerror = null;
-          standardRecording.onerror = null;
-          standardRecording.pause();
-          standardRecording.removeAttribute("src");
-          standardRecording.load();
           guidedRecording.pause();
           guidedRecording.removeAttribute("src");
           guidedRecording.load();
@@ -5339,7 +5491,29 @@
       function closeModal() {
         clearAllModalTimers();
         const backdrop = document.getElementById("modalBackdrop");
+        const panel = document.getElementById("modalPanel");
+        if (panel) {
+          panel.classList.remove("meditation-modal", "reflection-modal");
+          panel.style.removeProperty("width");
+          panel.style.removeProperty("height");
+        }
         if (backdrop) backdrop.classList.remove("open");
+      }
+
+      function openMeditationReflectionModal(playerSize) {
+        const backdrop = document.getElementById("modalBackdrop");
+        const panel = document.getElementById("modalPanel");
+        const titleEl = document.getElementById("modalTitle");
+        const bodyEl = document.getElementById("modalBody");
+        const quote = QUOTES[state.quoteIndex % QUOTES.length];
+
+        panel.classList.add("meditation-modal", "reflection-modal");
+        panel.style.width = `${Math.round(playerSize.width)}px`;
+        panel.style.height = `${Math.round(playerSize.height)}px`;
+        titleEl.textContent = normalizeUiCase("Reflexão após a meditação");
+        bodyEl.innerHTML = `<p class="reflection-quote">${escapeHTML(quote.text)}</p>`;
+        localizeDOM(bodyEl);
+        backdrop.classList.add("open");
       }
 
       function clearAllModalTimers() {
@@ -5478,6 +5652,11 @@
           if (isCurrent) btn.setAttribute("aria-current", "page");
           else btn.removeAttribute("aria-current");
         });
+        const attributionTab = document.getElementById("attributionTabBtn");
+        const isAttributionCurrent = state.currentTab === "attribution";
+        attributionTab.classList.toggle("active", isAttributionCurrent);
+        if (isAttributionCurrent) attributionTab.setAttribute("aria-current", "page");
+        else attributionTab.removeAttribute("aria-current");
 
         const container = document.getElementById("viewContainer");
         if (!container) return;
@@ -5485,6 +5664,7 @@
         if (state.currentTab === "home") container.innerHTML = renderHomeView();
         else if (state.currentTab === "chakras") container.innerHTML = renderChakrasView();
         else if (state.currentTab === "journey") container.innerHTML = renderJourneyView();
+        else if (state.currentTab === "attribution") container.innerHTML = renderAttributionView();
         else container.innerHTML = renderMeditationView();
 
         localizeDOM(document.getElementById("appShell"));
@@ -5501,6 +5681,12 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
         };
       });
+      document.getElementById("attributionTabBtn").onclick = () => {
+        state.currentTab = "attribution";
+        saveState(state);
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
 
       document.getElementById("closeModalBtn").onclick = closeModal;
       document.getElementById("languageToggleBtn").onclick = () => {

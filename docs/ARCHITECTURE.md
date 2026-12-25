@@ -75,13 +75,15 @@ Há dois grupos principais de áudio:
 1. Paisagens sonoras e tons pontuais reproduzidos pelo `audioEngine`, usando HTML Audio ou Web Audio quando aplicável.
 2. Gravações da meditação:
    - `CHAKRA_RECORDINGS`: áudio guiado específico de cada chakra.
-   - `STANDARD_FREQUENCY_RECORDINGS`: MP3 de frequência padrão correspondente a cada chakra.
+   - `CHAKRA_FREQUENCY_TRACKS`: MP3 de frequência correspondente a cada chakra, hospedado na pasta `files/` do repositório.
 
 A meditação guiada usa o arquivo correspondente ao chakra selecionado. A frequência padrão usa o MP3 correspondente com `loop = true` e segue a duração escolhida pelo usuário; não há mais geração de frequência padrão por osciladores no player de meditação.
 
 O Chakra Raiz começa em 396 Hz com 9 minutos selecionados; os outros tempos continuam disponíveis. A escala Solfeggio permanece fixa entre 396 e 963 Hz, de acordo com o chakra selecionado. O player mantém controles para pausa, retomada, reinício, conclusão com registro e fechamento, sem alterar o formato de sessão salvo.
 
-O player carrega a frequência padrão sob demanda, ao iniciar a reprodução. Em páginas servidas por HTTP, usa o arquivo relativo em `files/`; ao abrir o HTML diretamente (`file://`), usa a cópia hospedada no GitHub, pois esse contexto pode bloquear a reprodução de arquivos locais. O navegador também pode exigir uma interação inicial antes de reproduzir áudio.
+Ao concluir a meditação, o tempo é registrado e o mesmo modal exibe a frase de reflexão selecionada em `QUOTES`; o botão Fechar encerra essa etapa.
+
+O player carrega a frequência padrão sob demanda, ao iniciar a reprodução, e a repete até o fim do tempo escolhido. As gravações guiadas e as frequências são carregadas da pasta `files/` por uma URL raw do GitHub definida em `AUDIO_ASSET_BASE`. O navegador pode exigir uma interação inicial antes de reproduzir áudio. Os créditos de Rebecca Reads permanecem na tela de atribuição; a reprodução não usa o player ou a API do SoundCloud.
 
 ## Backup
 

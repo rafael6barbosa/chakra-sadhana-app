@@ -30,7 +30,8 @@ Os principais dados estáticos ficam em `index.html`:
 - Perguntas do diagnóstico: `DIAGNOSTIC_QUESTIONS`
 - Trilhas de aprendizagem: `LEARNING_PATH_WEEKS`
 - Trilhas sonoras: `SOUNDTRACKS`
-- URLs das gravações: `CHAKRA_RECORDINGS`
+- URLs das gravações guiadas: `CHAKRA_RECORDINGS`
+- URLs dos áudios de frequência: `CHAKRA_FREQUENCY_TRACKS`
 
 Ao alterar o formato do estado persistido, preserve a compatibilidade com backups antigos.
 

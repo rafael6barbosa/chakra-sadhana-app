@@ -100,7 +100,7 @@ chakra-sadhana-app/
 
 O progresso fica no navegador na chave `localStorage` `chakra_sadhana_v2`. A preferência visual fica separada na chave `chakra_sadhana_theme`.
 
-O projeto não envia o diário, respostas do diagnóstico ou histórico de prática para servidores. As gravações guiadas e os MP3 de frequência padrão podem ser carregados do repositório GitHub ou da pasta local `files/` quando iniciados.
+O projeto não envia o diário, respostas do diagnóstico ou histórico de prática para servidores. As gravações guiadas e os MP3 de frequência padrão são carregados sob demanda da pasta `files/` no repositório GitHub.
 
 - Use **Exportar** para baixar um backup JSON.
 - Use **Importar** para restaurar um backup.
