@@ -6031,8 +6031,8 @@
               ? "A flexible guide: set aside about 10 minutes each day for practice and a few more for reflection. Adjust the pace to fit your routine."
               : "Um roteiro flexível: reserve cerca de 10 minutos por dia para a prática e mais alguns minutos para a reflexão. Ajuste o ritmo conforme sua rotina."}</p>
             <div class="grid-auto learning-path-grid" data-preserve-case>
-              ${learningWeeks.map((w, index) => `
-                <details class="learning-week" ${index === 0 ? "open" : ""}>
+              ${learningWeeks.map((w) => `
+                <details class="learning-week">
                   <summary>
                     <div class="learning-week-heading">
                       <div>
