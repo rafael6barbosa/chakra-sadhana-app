@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <g transform="translate(40, 40)">
+    <circle r="32" fill="none" stroke="#E57373" stroke-width="3.5" />
+    <circle r="24" fill="#E57373" fill-opacity="0.14" stroke="#E57373" stroke-width="1.5" />
+    <!-- Pegada / semente / seta de início -->
+    <path d="M0,-12 C6,-6 10,0 10,6 C10,12 5.5,16 0,16 C-5.5,16 -10,12 -10,6 C-10,0 -6,-6 0,-12 Z" fill="none" stroke="#E57373" stroke-width="2" />
+    <circle cy="6" r="3" fill="#E57373" />
+  </g>
+</svg>

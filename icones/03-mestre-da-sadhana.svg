@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <g transform="translate(40, 40)">
+    <circle r="32" fill="none" stroke="#FFB74D" stroke-width="3.5" />
+    <circle r="24" fill="#FFB74D" fill-opacity="0.14" stroke="#FFB74D" stroke-width="1.5" />
+    <!-- Coroa / ciclo solar 30 dias -->
+    <path d="M-13,8 L-10,-6 L-4,2 L0,-11 L4,2 L10,-6 L13,8 Z" fill="none" stroke="#FFB74D" stroke-width="2" stroke-linejoin="round" />
+    <line x1="-13" y1="12" x2="13" y2="12" stroke="#FFB74D" stroke-width="2" stroke-linecap="round" />
+    <circle cy="-11" r="2" fill="#FFB74D" />
+  </g>
+</svg>
