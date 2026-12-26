@@ -4848,6 +4848,38 @@
         return btoa(binary);
       }
 
+      async function blobToBase64(blob) {
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let binary = "";
+        for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(offset, offset + 0x8000));
+        }
+        return btoa(binary);
+      }
+
+      function isNativeApp() {
+        const capacitor = window.Capacitor;
+        return !!(
+          capacitor &&
+          typeof capacitor.isNativePlatform === "function" &&
+          capacitor.isNativePlatform()
+        );
+      }
+
+      async function exportFileNative(filename, content, mime) {
+        const exporter = window.Capacitor &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.FileExporter;
+        if (!exporter || typeof exporter.export !== "function") {
+          throw new Error("FileExporter plugin is unavailable");
+        }
+
+        const data = typeof content === "string"
+          ? encodeBase64UTF8(content)
+          : await blobToBase64(content);
+        await exporter.export({ filename, data, mime });
+      }
+
       async function createShareCard({ title, subtitle, lines, iconSrc, filename }) {
         const canvas = document.createElement("canvas");
         canvas.width = 1080;
@@ -4901,6 +4933,17 @@
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
         if (!blob) throw new Error("Não foi possível gerar a imagem.");
         const file = new File([blob], filename || "chakra-sadhana.jpg", { type: "image/jpeg" });
+        if (isNativeApp()) {
+          try {
+            await exportFileNative(file.name, blob, "image/jpeg");
+            showToast("Imagem exportada.");
+            return;
+          } catch (error) {
+            console.error("Unable to export JPG image", error);
+            showToast("Não foi possível exportar a imagem.");
+            return;
+          }
+        }
         if (navigator.share) {
           try {
             await navigator.share({ title, text: subtitle, files: [file] });
