@@ -5357,7 +5357,7 @@
         await exporter.export({ filename, data, mime });
       }
 
-      async function createShareCard({ title, subtitle, lines, iconSrc, filename }) {
+      async function createShareCard({ title, subtitle, lines, filename }) {
         const canvas = document.createElement("canvas");
         canvas.width = 1080;
         canvas.height = 1080;
@@ -5421,19 +5421,8 @@
           ctx.fillText(line, 540, subtitleStartY + index * (subtitleLayout.size * 1.18));
         });
 
-        if (iconSrc) {
-          try {
-            await new Promise((resolve, reject) => {
-              const img = new Image();
-              img.onload = () => { ctx.drawImage(img, 390, 330, 300, 300); resolve(); };
-              img.onerror = reject;
-              img.src = iconSrc;
-            });
-          } catch (err) { /* mantém o cartão mesmo sem o ícone externo */ }
-        }
-
         ctx.textAlign = "left";
-        const contentStartY = iconSrc ? 670 : 590;
+        const contentStartY = 590;
         let contentFontSize = 38;
         let wrappedContent = [];
         for (; contentFontSize >= 18; contentFontSize -= 2) {
@@ -5451,20 +5440,9 @@
           ctx.font = `600 ${contentFontSize}px Figtree, system-ui, sans-serif`;
           ctx.fillText(item.text, 120, contentStartY + index * contentLineHeight);
         });
+        const displayName = String(state.displayName || "").trim();
         ctx.fillStyle = "#9575CD";
         ctx.font = "700 30px Figtree, system-ui, sans-serif";
-        try {
-          await new Promise((resolve, reject) => {
-            const brandIcon = new Image();
-            brandIcon.onload = () => {
-              ctx.drawImage(brandIcon, 898, 948, 62, 62);
-              resolve();
-            };
-            brandIcon.onerror = reject;
-            brandIcon.src = "icones/meditation.svg";
-          });
-        } catch (err) { /* mantém a assinatura textual caso o asset não esteja disponível */ }
-        const displayName = String(state.displayName || "").trim();
         ctx.fillText(displayName ? `${displayName} · Chakra Sadhana` : "Chakra Sadhana", 120, 1010);
 
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
@@ -7611,7 +7589,6 @@
                 `${computeTotalMinutes()} minutos de meditação`,
                 `Nível de maestria: ${mastery.current.titulo}`
               ],
-              iconSrc: "icones/meditation.svg",
               filename: `desafio-${challenge.id}-concluido.jpg`
             }).catch(() => showToast("Não foi possível compartilhar a conquista do desafio."));
           };
@@ -7650,7 +7627,6 @@
                 `Melhor sequência: ${mastery.metricas.melhorSequencia} dias`,
                 nextProgress
               ],
-              iconSrc: `icones/${getMasteryIconFile(mastery.current)}`,
               filename: "minha-maestria-chakra-sadhana.jpg"
             }).catch(() => showToast("Não foi possível compartilhar a maestria."));
           };
@@ -7672,7 +7648,6 @@
               title: badge[1],
               subtitle: `Conquista desbloqueada · ${mastery.current.titulo}`,
               lines: [`${state.displayName ? state.displayName + " · " : ""}${computeTotalSessions()} sessões concluídas`, `${computeTotalMinutes()} minutos de prática`],
-              iconSrc: `icones/${badge[2]}`,
               filename: `conquista-${badgeId}.jpg`
             }).catch(() => showToast("Não foi possível compartilhar a conquista."));
           };
