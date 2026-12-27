@@ -3517,7 +3517,8 @@
       justify-content: flex-end;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      width: 100%;
     }
 
     .quote-actions .btn,
@@ -3527,6 +3528,24 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .quote-card {
+        padding-left: 24px;
+        padding-right: 16px;
+      }
+
+      .quote-actions {
+        gap: 5px;
+        justify-content: center;
+      }
+
+      .quote-actions .btn {
+        padding: 7px 8px;
+        font-size: 0.68rem;
+      }
     }
 
     .player-controls .timer-readout {
