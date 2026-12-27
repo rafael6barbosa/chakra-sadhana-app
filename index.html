@@ -82,6 +82,14 @@
       --toast-text: #f8fafc;
     }
 
+    :root[data-theme="dark"] {
+      --month-outline: rgba(243,240,233,.72);
+    }
+
+    :root[data-theme="light"] {
+      --month-outline: #334155;
+    }
+
     /* Tokens independentes do tema (escalas e espaçamentos) */
     :root {
       /* Escalas independentes */
@@ -425,6 +433,42 @@
       background: var(--bg-surface);
       padding: 16px;
     }
+
+    .mastery-card .badge-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mastery-card .badge-card {
+      padding: 8px 6px;
+      gap: 4px;
+    }
+
+    .mastery-card .badge-card img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .mastery-card .badge-card strong {
+      font-size: 0.72rem;
+      line-height: 1.15;
+    }
+
+    .mastery-card .section-desc {
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      .mastery-card .badge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mastery-card .badge-card img {
+        width: 44px;
+        height: 44px;
+      }
+    }
+
     .mastery-heading {
       display: flex;
       align-items: center;
@@ -567,6 +611,193 @@
     .heat-cell.lvl-2 { background: rgba(34, 197, 94, 0.35); border-color: rgba(34, 197, 94, 0.55); }
     .heat-cell.lvl-3 { background: rgba(34, 197, 94, 0.58); border-color: rgba(34, 197, 94, 0.8); }
     .heat-cell.today-cell { outline: 2px solid #eab308; }
+
+    .contribution-heatmap {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 4px;
+      padding: 8px 4px 4px;
+    }
+    .contribution-days {
+      display: grid;
+      grid-template-rows: repeat(7, 28px);
+      gap: 3px;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      align-items: center;
+    }
+    .contribution-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      grid-template-rows: repeat(7, 28px);
+      gap: 2px;
+      background: #222728;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+    }
+    .contribution-week { display: contents; }
+    .contribution-cell {
+      width: 100%;
+      max-width: none;
+      height: 28px;
+      border: 0;
+      border-radius: 2px;
+      background: #2b2f3d;
+      padding: 0;
+      position: relative;
+      justify-self: center;
+      color: rgba(255,255,255,.82);
+      font-size: 0.58rem;
+      line-height: 28px;
+      text-align: center;
+    }
+    .contribution-cell.month-border-left { border-left: 1px solid var(--month-outline); }
+    .contribution-cell.month-border-right { border-right: 1px solid var(--month-outline); }
+    .contribution-cell.month-border-top { border-top: 1px solid var(--month-outline); }
+    .contribution-cell.month-border-bottom { border-bottom: 1px solid var(--month-outline); }
+    .contribution-cell:not(:empty) { color: rgba(255,255,255,.9); }
+    .contribution-cell.level-1,
+    .contribution-cell.level-2,
+    .contribution-cell.level-3,
+    .contribution-cell.level-4 { background: #4e66a3; }
+    .contribution-cell::after {
+      content: attr(data-tooltip);
+      display: none;
+      position: absolute;
+      z-index: 20;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 180px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #111318;
+      color: #fff;
+      font-size: 0.72rem;
+    }
+    .contribution-cell:hover::after,
+    .contribution-cell:focus-visible::after { display: block; }
+    .contribution-months {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: repeat(var(--heatmap-weeks), minmax(0, 1fr));
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      text-transform: capitalize;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .sessions-heading {
+      display: block;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .sessions-heading-copy {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sessions-heading-copy .section-title {
+      margin: 0;
+    }
+
+    .sessions-heading-copy .section-desc {
+      margin: 0;
+    }
+
+    .sessions-card {
+      --month-outline: rgba(243,240,233,.72);
+      background: #222728 !important;
+      border: 0 !important;
+      color: #f3f0e9 !important;
+      box-shadow: none;
+    }
+
+    .sessions-card .section-title,
+    .sessions-card .section-desc,
+    .sessions-card .sessions-heading-copy .section-desc {
+      color: #f3f0e9;
+    }
+
+    .sessions-card .contribution-days,
+    .sessions-card .contribution-months {
+      color: #c1bdb5;
+    }
+
+    .sessions-card .contribution-heatmap {
+      background: #222728;
+      border: 0;
+    }
+
+    .sessions-card .contribution-grid {
+      background: #222728;
+    }
+
+    @media (max-width: 600px) {
+      .contribution-heatmap {
+        grid-template-columns: 20px minmax(0, 1fr);
+        gap: 3px;
+        padding-inline: 0;
+      }
+
+      .contribution-days,
+      .contribution-grid {
+        grid-template-rows: repeat(7, 28px);
+      }
+
+      .contribution-grid {
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        gap: 2px;
+        padding: 0;
+      }
+
+      .contribution-days {
+        gap: 3px;
+        font-size: 0.58rem;
+      }
+
+      .contribution-cell {
+        max-width: none;
+        height: 28px;
+        line-height: 28px;
+        font-size: 0.52rem;
+      }
+
+      .contribution-months { margin-top: 0; }
+
+      .contribution-months {
+        font-size: 0.68rem;
+      }
+
+      .journey-feature-grid,
+      .journey-progress-grid {
+        align-items: start;
+      }
+
+      .journey-feature-grid > .card > .badge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .journey-feature-grid > .card > .badge-grid .badge-card {
+        min-height: 122px;
+        padding: 10px 6px;
+      }
+
+      .journey-feature-grid > .card > .badge-grid .badge-card img {
+        width: 56px;
+        height: 56px;
+      }
+    }
 
     /* Diagrama Sushumna / Nadis */
     .nadi-axis {
@@ -1564,10 +1795,10 @@
       --chakra-color: var(--accent);
       width: 100%;
       display: grid;
-      grid-template-columns: 35px minmax(0, 1fr) auto;
+      grid-template-columns: 46px minmax(0, 1fr) auto;
       align-items: center;
       gap: 11px;
-      padding: 11px 8px;
+      padding: 8px 8px;
       border: 0;
       border-bottom: 1px solid var(--border-subtle);
       border-radius: 0;
@@ -1590,6 +1821,79 @@
 
     .home-chakra-select[aria-pressed="true"] {
       color: var(--text-primary);
+    }
+
+    .chakra-progress-ring {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: conic-gradient(var(--chakra-color) var(--progress), rgba(148,163,184,.18) 0);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--chakra-color) 18%, transparent);
+    }
+    .chakra-progress-ring::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: inherit;
+      background: var(--bg-card);
+    }
+    .chakra-progress-ring .chakra-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      z-index: 1;
+      margin: 0;
+      grid-area: 1 / 1;
+    }
+    .journey-chakra-rings {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, auto);
+      gap: 12px;
+      align-content: space-evenly;
+      flex: 1;
+    }
+
+    .journey-chakra-ring {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      min-height: 118px;
+    }
+
+    .journey-chakra-ring .chakra-progress-ring {
+      width: 96px;
+      height: 96px;
+      flex-basis: 96px;
+    }
+
+    .journey-chakra-ring .chakra-progress-ring::before {
+      inset: 5px;
+    }
+
+    .journey-chakra-ring .chakra-progress-ring .chakra-icon {
+      width: 58px;
+      height: 58px;
+    }
+
+    .journey-chakra-ring:nth-child(1) { grid-row: 3; grid-column: 3; }
+    .journey-chakra-ring:nth-child(2) { grid-row: 3; grid-column: 2; }
+    .journey-chakra-ring:nth-child(3) { grid-row: 3; grid-column: 1; }
+    .journey-chakra-ring:nth-child(4) { grid-row: 2; grid-column: 3; }
+    .journey-chakra-ring:nth-child(5) { grid-row: 2; grid-column: 2; }
+    .journey-chakra-ring:nth-child(6) { grid-row: 2; grid-column: 1; }
+    .journey-chakra-ring:nth-child(7) { grid-row: 1; grid-column: 2; }
+
+    .journey-chakra-ring > span:last-child {
+      color: var(--text-secondary);
+      font-size: 0.74rem;
     }
 
     .chakra-mark {
@@ -1730,11 +2034,73 @@
       gap: 18px;
     }
 
+    .journey-progress-grid > .card:first-child {
+      display: flex;
+      flex-direction: column;
+    }
+
     .journey-feature-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch;
       gap: 18px;
+    }
+
+    .journey-feature-grid:has(> :only-child) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .journey-feature-grid > .card {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .journey-feature-grid > .card > .badge-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      align-content: start;
+    }
+
+    .journey-feature-grid > .card > .badge-grid .badge-card {
+      padding: 12px 8px;
+      gap: 9px;
+      min-height: 132px;
+      justify-content: center;
+    }
+
+    .journey-feature-grid > .card > .badge-grid .badge-card img {
+      width: 64px;
+      height: 64px;
+    }
+
+    .journey-feature-grid > .card > .badge-grid .badge-card strong {
+      font-size: 0.84rem;
+      line-height: 1.18;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    .journey-feature-grid > .card > .badge-grid .badge-card p {
+      font-size: 0.76rem;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .journey-feature-grid > .card > .badge-grid .badge-card .chip,
+    .journey-feature-grid > .card > .badge-grid .badge-card .progress-track,
+    .journey-feature-grid > .card > .badge-grid .badge-card .btn {
+      margin-top: 2px;
+    }
+
+    .journey-sessions-column {
+      display: grid;
+      align-content: start;
+      gap: 18px;
+    }
+
+    .sessions-card {
+      min-width: 0;
     }
 
     .journey-feature-grid > .mastery-card,
@@ -2299,6 +2665,27 @@
 
     .chakra-explorer-card {
       height: 100%;
+      padding: 14px;
+    }
+
+    .chakra-explorer-card .med-card-heading {
+      margin-bottom: 6px;
+    }
+
+    .chakra-explorer-card .med-card-summary {
+      margin: 6px 0 8px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .chakra-explorer-card .med-card-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0;
+    }
+
+    .chakra-explorer-card .med-card-controls .btn {
+      width: auto;
     }
 
     .empty-note {
@@ -2335,11 +2722,46 @@
 
     .chakra-learning-intro h1 {
       max-width: none;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      line-height: 1.18;
+      margin-bottom: 8px;
     }
 
     .chakra-learning-intro p {
       max-width: 75ch;
       line-height: 1.7;
+    }
+
+    .chakra-learning-diagram {
+      text-align: center;
+    }
+
+    .chakra-learning-diagram .section-title {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .chakra-learning-diagram img {
+      display: block;
+      width: min(72%, 720px);
+      max-width: 100%;
+      height: auto;
+      margin: 8px auto 0;
+      object-fit: contain;
+    }
+
+    @media (max-width: 600px) {
+      .chakra-learning-intro h1 {
+        font-size: 1.28rem;
+      }
+
+      .chakra-learning-diagram .section-title {
+        font-size: 0.98rem;
+      }
+
+      .chakra-learning-diagram img {
+        width: 92%;
+      }
     }
 
     .chakra-learning-reading-time {
@@ -2684,6 +3106,11 @@
       object-fit: contain;
     }
 
+    .home-chakra-select .chakra-progress-ring .chakra-icon {
+      width: 28px;
+      height: 28px;
+    }
+
     .home-chakra-copy {
       display: grid;
       gap: 3px;
@@ -2948,11 +3375,14 @@
     }
 
     .ritual-copy small,
-    .sound-card small,
     .recent-practice-item small {
       color: var(--text-secondary);
       font-size: 0.75rem;
       line-height: 1.4;
+    }
+
+    .home-sounds .sound-card small {
+      display: none;
     }
 
     .affirmation-card {
@@ -3078,6 +3508,23 @@
       color: var(--accent-text);
     }
 
+    .quote-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quote-actions .btn,
+    #shareReflectionBtn,
+    #shareAffirmationBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
     .player-controls .timer-readout {
       margin-inline: 0;
       text-align: left;
@@ -3114,6 +3561,22 @@
 
       .journey-progress-grid {
         grid-template-columns: minmax(0, 1fr);
+      }
+
+      .journey-chakra-rings {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px 8px;
+      }
+
+      .journey-chakra-ring .chakra-progress-ring {
+        width: 66px;
+        height: 66px;
+        flex-basis: 66px;
+      }
+
+      .journey-chakra-ring .chakra-progress-ring .chakra-icon {
+        width: 40px;
+        height: 40px;
       }
 
       .journey-feature-grid {
@@ -3160,6 +3623,20 @@
     }
 
     @media (max-width: 600px) {
+      .home-sounds .sound-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .home-sounds .sound-card {
+        min-height: 82px;
+        padding: 10px;
+      }
+
+      .home-sounds .sound-card small {
+        display: none;
+      }
+
       .practice-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -3405,7 +3882,7 @@
         ["Plexo solar", "Solar plexus"],
         ["Cardíaco", "Heart"],
         ["Laríngeo", "Throat"],
-        ["Terceiro olho", "Third eye"],
+        ["Terceiro Olho", "Third Eye"],
         ["Coronário", "Crown"],
         ["Navegação principal", "Main navigation"],
         ["Fechar", "Close"],
@@ -3541,7 +4018,7 @@
         ["Chakra do Plexo Solar", "Solar Plexus Chakra"],
         ["Chakra Cardíaco", "Heart Chakra"],
         ["Chakra Laríngeo", "Throat Chakra"],
-        ["Chakra Frontal / Terceiro Olho", "Third Eye Chakra"],
+        ["Chakra Terceiro Olho", "Third Eye Chakra"],
         ["Chakra Coronário", "Crown Chakra"],
         ["Terra", "Earth"],
         ["Água", "Water"],
@@ -3816,7 +4293,7 @@
         ["Cultivar disciplina serena, foco e abertura empática.", "Cultivate calm discipline, focus, and empathy."],
         ["SEMANA 3", "WEEK 3"],
         ["Expressão e visão", "Expression and Vision"],
-        ["Chakras Laríngeo e Frontal", "Throat and Third Eye Chakras"],
+        ["Chakras Laríngeo e Terceiro Olho", "Throat and Third Eye Chakras"],
         ["Desenvolver comunicação clara, escuta atenta e discernimento.", "Develop clear communication, attentive listening, and discernment."],
         ["SEMANA 4", "WEEK 4"],
         ["Integração e plenitude", "Integration and Wholeness"],
@@ -3853,9 +4330,9 @@
         ["Ondas suaves", "Gentle waves"],
         ["Tigela tibetana", "Tibetan singing bowl"],
         ["Harmônicos", "Harmonics"],
-        ["Zumbido de motor grave", "Low engine hum"],
+        ["Zumbido de motor", "Engine hum"],
         ["Tom contínuo", "Continuous drone"],
-        ["Chuva de inverno na floresta", "Winter rain in the forest"],
+        ["Chuva de Inverno", "Winter Rain"],
         ["Chuva na floresta", "Forest rain"],
         ["Parar", "Stop"],
         ["Ouvir", "Listen"],
@@ -4108,7 +4585,7 @@
           summary: "Centro de estabilidade, segurança material e presença física.",
           detailedDescription: "Muladhara é tradicionalmente localizado na base da coluna e simboliza as bases da vida cotidiana: segurança, pertencimento, estabilidade e necessidades essenciais. Em equilíbrio, representa presença, firmeza e confiança para lidar com mudanças. A imagem de desequilíbrio pode servir para refletir sobre insegurança, desconexão ou dificuldade de cuidar da própria rotina; não explica nem diagnostica condições físicas, emocionais ou financeiras.",
           crystal: "Jaspe vermelho ou hematita",
-          musicalNote: "Dó (C)",
+          musicalNote: "Dó (C4)",
           symbolicSense: "Olfato",
           balancedTraits: ["Reconhece o que lhe traz segurança e cultiva uma rotina possível.", "Mantém presença e atenção às necessidades do próprio corpo.", "Confia na capacidade de atravessar mudanças com firmeza e calma."],
           imbalanceSigns: ["Sensação recorrente de insegurança ou falta de apoio", "Preocupação frequente com recursos e estabilidade material", "Desconexão do corpo ou do ambiente", "Dificuldade em manter uma rotina que gostaria de seguir", "Procrastinação ou falta de ânimo para tarefas básicas", "Inquietação ao tentar descansar", "Apego excessivo a objetos ou à sensação de controle", "Dificuldade de cuidar de si com calma", "Sensação de peso nas pernas ou nos pés", "Tensão na região lombar"],
@@ -4152,7 +4629,7 @@
           summary: "Centro da fluidez emocional, criatividade e adaptação saudável.",
           detailedDescription: "Svadhisthana é associado à região abaixo do umbigo e, simbolicamente, à relação com emoções, criatividade, prazer e capacidade de adaptação. Em equilíbrio, representa abertura para sentir e criar sem perder os próprios limites. Como reflexão, o tema pode convidar a observar rigidez, culpa, dificuldade de expressar emoções ou oscilação entre excesso e contenção; não é uma explicação clínica para esses estados.",
           crystal: "Cornalina ou pedra-da-lua",
-          musicalNote: "Ré (D)",
+          musicalNote: "Ré (D4)",
           symbolicSense: "Paladar",
           balancedTraits: ["Acolhe as próprias emoções sem se julgar por senti-las.", "Explora a criatividade e se adapta às mudanças com flexibilidade.", "Expressa desejos e limites com respeito por si e pelas outras pessoas."],
           imbalanceSigns: ["Dificuldade de nomear ou acolher emoções", "Sensação de bloqueio criativo", "Rigidez diante de mudanças", "Culpa ao descansar ou sentir prazer", "Dificuldade de estabelecer limites pessoais", "Oscilação entre evitar sentimentos e sentir-se sobrecarregado", "Desconforto ao expressar preferências", "Tensão percebida na região pélvica ou abdominal"],
@@ -4187,7 +4664,7 @@
           sanskrit: "Manipura",
           mantra: "RAM",
           solfeggioHz: 528,
-          scientificHz: 320,
+          scientificHz: 324,
           element: "Fogo",
           gland: "Pâncreas",
           location: "Abdômen superior",
@@ -4196,7 +4673,7 @@
           summary: "Centro da vontade consciente, disciplina, autonomia e foco.",
           detailedDescription: "Manipura é tradicionalmente relacionado à região do abdômen superior e simboliza iniciativa, autonomia, discernimento e direção pessoal. Em equilíbrio, representa a capacidade de escolher objetivos e agir com constância sem confundir firmeza com cobrança excessiva. Seus temas podem apoiar uma reflexão sobre confiança, limites e relação com o próprio poder de decisão.",
           crystal: "Citrino ou olho-de-tigre",
-          musicalNote: "Mi (E)",
+          musicalNote: "Mi (E4)",
           symbolicSense: "Visão",
           balancedTraits: ["Age com propósito e respeita o próprio ritmo ao definir objetivos.", "Transforma intenções em passos consistentes e realistas.", "Assume as próprias escolhas sem precisar controlar todos os resultados."],
           imbalanceSigns: ["Dificuldade de iniciar ou concluir tarefas importantes", "Dúvida frequente sobre as próprias escolhas", "Impaciência consigo ou com outras pessoas", "Necessidade de controlar todos os resultados", "Desânimo ao lidar com responsabilidades", "Dificuldade de dizer não ou de sustentar limites", "Autocrítica intensa diante de erros", "Sensação de tensão no abdômen ao lidar com preocupações"],
@@ -4231,7 +4708,7 @@
           sanskrit: "Anahata",
           mantra: "YAM",
           solfeggioHz: 639,
-          scientificHz: 341,
+          scientificHz: 341.33,
           element: "Ar",
           gland: "Timo",
           location: "Centro do peito",
@@ -4240,7 +4717,7 @@
           summary: "Centro da empatia, compaixão, perdão e harmonia nas relações.",
           detailedDescription: "Anahata é situado simbolicamente no centro do peito e associado ao cuidado, à compaixão, à conexão e ao equilíbrio entre oferecer e receber. Em equilíbrio, representa abertura acompanhada de limites saudáveis. A reflexão sobre este chakra pode ajudar a perceber afastamento, ressentimento ou excesso de cobrança sem sugerir que esses temas sejam causados por um centro energético.",
           crystal: "Quartzo-rosa ou aventurina verde",
-          musicalNote: "Fá (F)",
+          musicalNote: "Fá (F4)",
           symbolicSense: "Tato",
           balancedTraits: ["Oferece cuidado sem deixar de reconhecer as próprias necessidades.", "Recebe apoio e cultiva vínculos com abertura e respeito mútuo.", "Age com compaixão, mantendo limites saudáveis nas relações."],
           imbalanceSigns: ["Dificuldade de receber cuidado ou apoio", "Ressentimento que permanece sem espaço para elaboração", "Afastamento afetivo ou receio de se aproximar", "Excesso de cobrança consigo ou com outras pessoas", "Dificuldade de equilibrar generosidade e limites", "Sensação de solidão mesmo na presença de outras pessoas", "Evitar conversas importantes por medo de conflito", "Percepção de aperto ou respiração curta em momentos de tensão"],
@@ -4284,7 +4761,7 @@
           summary: "Centro da expressão verdadeira, escuta atenta e clareza verbal.",
           detailedDescription: "Vishuddha é associado simbolicamente à garganta e à comunicação: expressar ideias com clareza, escutar e alinhar palavras com intenções. Em equilíbrio, representa diálogo honesto e atento. Seus temas convidam a refletir sobre silenciamento, fala precipitada ou receio de se posicionar; não são uma avaliação médica da garganta ou da voz.",
           crystal: "Água-marinha ou ágata azul",
-          musicalNote: "Sol (G)",
+          musicalNote: "Sol (G4)",
           symbolicSense: "Audição",
           balancedTraits: ["Expressa necessidades e ideias com clareza e gentileza.", "Escuta com atenção antes de formular uma resposta.", "Procura alinhar suas palavras e ações aos próprios valores."],
           imbalanceSigns: ["Dificuldade de expressar opiniões ou necessidades", "Falar impulsivamente e depois se arrepender", "Evitar conversas por receio de desagradar", "Sensação de não ser ouvido", "Dificuldade de escutar sem preparar uma resposta", "Omitir limites ou opiniões importantes", "Incoerência percebida entre intenção e fala", "Tensão percebida na mandíbula, pescoço ou garganta"],
@@ -4315,11 +4792,11 @@
         {
           id: 6,
           name: "Third Eye Chakra",
-          ptName: "Chakra Frontal / Terceiro Olho",
+          ptName: "Chakra Terceiro Olho",
           sanskrit: "Ajna",
           mantra: "OM",
           solfeggioHz: 852,
-          scientificHz: 426,
+          scientificHz: 432,
           element: "Luz",
           gland: "Hipófise / Pineal",
           location: "Entre as sobrancelhas",
@@ -4328,7 +4805,7 @@
           summary: "Centro da intuição lúcida, síntese, visão interior e discernimento.",
           detailedDescription: "Ajna, conhecido como terceiro olho, é associado ao espaço entre as sobrancelhas e à percepção interior, concentração e discernimento. Em equilíbrio, representa observar ideias e situações com perspectiva, distinguindo fatos de interpretações. A expressão “intuição” aqui é contemplativa e simbólica, não uma capacidade de prever acontecimentos.",
           crystal: "Ametista ou lápis-lazúli",
-          musicalNote: "Lá (A)",
+          musicalNote: "Lá (A4)",
           symbolicSense: "Percepção interna (associação simbólica)",
           balancedTraits: ["Observa os próprios pensamentos sem confundi-los com fatos.", "Considera diferentes perspectivas antes de tomar decisões.", "Direciona a atenção ao que é relevante no momento presente."],
           imbalanceSigns: ["Dificuldade de manter a atenção em uma tarefa", "Excesso de análise que adia decisões", "Confundir suposições com fatos", "Dificuldade de considerar outras perspectivas", "Sensação de dispersão diante de muitas informações", "Dependência de certezas imediatas", "Desconexão das próprias prioridades", "Cansaço visual ou tensão frontal percebidos durante períodos de esforço"],
@@ -4363,7 +4840,7 @@
           sanskrit: "Sahasrara",
           mantra: "OM",
           solfeggioHz: 963,
-          scientificHz: 480,
+          scientificHz: 486,
           element: "Consciência",
           gland: "Pineal",
           location: "Topo da cabeça",
@@ -4372,7 +4849,7 @@
           summary: "Centro da consciência ampla, unidade, sentido maior e quietude.",
           detailedDescription: "Sahasrara é tradicionalmente representado no topo da cabeça e simboliza contemplação, conexão com um sentido mais amplo e integração da experiência. Em equilíbrio, pode representar abertura, serenidade e reflexão sobre valores. Não corresponde a um órgão ou diagnóstico; use esse tema como convite à contemplação, sem substituir apoio profissional quando necessário.",
           crystal: "Quartzo transparente ou ametista",
-          musicalNote: "Si (B)",
+          musicalNote: "Si (B4)",
           symbolicSense: "Contemplação (além dos sentidos físicos)",
           balancedTraits: ["Reserva espaço para o silêncio e a reflexão em sua rotina.", "Conecta valores pessoais às escolhas e ações do cotidiano.", "Acolhe perguntas e incertezas com curiosidade e presença."],
           imbalanceSigns: ["Sensação de isolamento ou falta de conexão", "Dificuldade de encontrar espaço para silêncio e reflexão", "Desorientação ao rever valores ou prioridades", "Busca de respostas imediatas para questões complexas", "Dificuldade de conciliar ideias com a vida cotidiana", "Sensação de falta de propósito em uma fase de mudança", "Afastamento de atividades que antes ofereciam significado", "Cansaço ou sono irregular que merecem atenção própria, sem atribuição a chakras"],
@@ -4770,8 +5247,8 @@
       const SOUNDTRACKS = [
         { id: "ocean", name: "Ondas do mar", label: "Ondas suaves", file: `${AUDIO_ASSET_BASE}freesound_community-sea-wave-34088.mp3` },
         { id: "bowls", name: "Tigela tibetana", label: "Harmônicos", file: `${AUDIO_ASSET_BASE}freesound_community-tibetan-bowl-26240.mp3` },
-        { id: "hum", name: "Zumbido de motor grave", label: "Tom contínuo", file: `${AUDIO_ASSET_BASE}freesound_community-low-engine-hum-72529.mp3` },
-        { id: "rain", name: "Chuva de inverno na floresta", label: "Chuva na floresta", file: `${AUDIO_ASSET_BASE}fxprosound-winter-rain-in-oak-forest-loop-185672.mp3` }
+        { id: "hum", name: "Zumbido de motor", label: "Tom contínuo", file: `${AUDIO_ASSET_BASE}freesound_community-low-engine-hum-72529.mp3` },
+        { id: "rain", name: "Chuva de Inverno", label: "Chuva na floresta", file: `${AUDIO_ASSET_BASE}fxprosound-winter-rain-in-oak-forest-loop-185672.mp3` }
       ];
 
       const CHAKRA_RECORDINGS = {
@@ -5064,7 +5541,7 @@
       }
 
       function getChakraFreq(chakra) {
-        return chakra.solfeggioHz;
+        return Number(chakra.scientificHz);
       }
 
       /**
@@ -5598,8 +6075,10 @@
                     const chakraState = state.chakrasState[c.id];
                     return `
                       <button type="button" class="home-chakra-select ${practiceChakra.id === c.id ? "selected" : ""}" data-select-chakra-id="${c.id}" style="--chakra-color:${c.color}" aria-pressed="${practiceChakra.id === c.id}">
-                        ${renderChakraIcon(c)}
-                        <span class="home-chakra-copy"><strong>${getChakraLabel(c)}</strong><small>${c.sanskrit} · ${chakraState.levelPct}%</small></span>
+                        <span class="chakra-progress-ring" style="--progress:${chakraState.levelPct * 3.6}deg;">
+                          ${renderChakraIcon(c)}
+                        </span>
+                        <span class="home-chakra-copy"><strong>${getChakraLabel(c)}</strong><small>${c.sanskrit}</small></span>
                         <span class="home-chakra-frequency">${getChakraFreq(c)} Hz</span>
                       </button>
                     `;
@@ -5645,7 +6124,10 @@
             <section class="card affirmation-card">
               <h2>Intenção de hoje · ${getChakraLabel(focusChakra)}</h2>
               <blockquote>“${getDailyAffirmation(focusChakra)}”</blockquote>
-              <button type="button" class="btn btn-sm" id="shareAffirmationBtn">Compartilhar intenção</button>
+              <button type="button" class="btn btn-sm" id="shareAffirmationBtn">
+                <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+                Compartilhar intenção
+              </button>
             </section>
 
             <section class="card home-sounds">
@@ -5659,7 +6141,7 @@
                   const isPlaying = audioEngine.activeAmbientId === s.id;
                   return `
                     <div class="sound-card ${isPlaying ? "playing" : ""}">
-                      <div><strong>${s.name}</strong><small>${s.label}</small></div>
+                      <div><strong>${s.name}</strong></div>
                       <button type="button" class="btn btn-sm ${isPlaying ? "btn-primary" : ""}" data-sound-id="${s.id}" aria-pressed="${isPlaying}">
                         ${isPlaying ? "Parar" : "Ouvir"}
                       </button>
@@ -5708,12 +6190,18 @@
             </div>
           </section>
 
-          <button type="button" class="quote-card" id="quoteCard">
+          <div class="quote-card" id="quoteCard">
             <span class="quote-mark" aria-hidden="true">“</span>
             <span class="quote-copy" data-user-content>${escapeHTML(currentQuote.text)}</span>
             <span class="quote-attribution" data-user-content>— ${escapeHTML(currentQuote.attribution)}</span>
-            <span class="quote-refresh">Toque para outra reflexão</span>
-          </button>
+            <div class="quote-actions">
+              <button type="button" class="btn btn-sm quote-refresh" id="nextReflectionBtn">Toque para outra reflexão</button>
+              <button type="button" class="btn btn-sm" id="shareReflectionBtn">
+                <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+                Compartilhar reflexão
+              </button>
+            </div>
+          </div>
         `;
       }
 
@@ -5726,7 +6214,7 @@
               ${renderChakraIcon(c)}
               <div>
                 <h2 class="section-title">${c.id}. ${getChakraLabel(c)}</h2>
-                <div class="med-card-subtitle">${c.sanskrit} · mantra <strong data-preserve-case>${c.mantra}</strong></div>
+                <div class="med-card-subtitle"><strong data-preserve-case>${c.sanskrit}</strong> · ${getChakraFreq(c)} Hz · mantra <strong data-preserve-case>${c.mantra}</strong></div>
               </div>
             </div>
             <div class="chakra-detail-page">
@@ -5747,7 +6235,7 @@
                     <div class="chakra-detail-fact"><span>Cor associada</span><strong class="chakra-color-label" data-preserve-case><i class="chakra-color-swatch" style="background:${c.color};"></i>${copy.colorName}</strong></div>
                     <div class="chakra-detail-fact"><span>Mantra</span><strong data-preserve-case>${c.mantra}</strong></div>
                     <div class="chakra-detail-fact"><span>Cristais associados</span><strong data-preserve-case>${copy.crystal}</strong></div>
-                    <div class="chakra-detail-fact"><span>Nota musical associada</span><strong data-preserve-case>${copy.musicalNote}</strong></div>
+                    <div class="chakra-detail-fact"><span>Nota musical</span><strong data-preserve-case>${copy.musicalNote} · ${getChakraFreq(c)} Hz</strong></div>
                     <div class="chakra-detail-fact"><span>Sentido simbólico</span><strong data-preserve-case>${copy.symbolicSense}</strong></div>
                   </div>
                   <small class="chakra-detail-note">Correspondências de cores, cristais, sentidos e notas variam entre tradições. Frequências e mantras são referências de prática, não tratamentos.</small>
@@ -5810,13 +6298,13 @@
               <p class="chakra-learning-reading-time" data-preserve-case>${learningIntro.readingTime}</p>
               ${learningIntro.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
             </section>
+            <section class="card chakra-learning-diagram" aria-labelledby="chakraDiagramTitle">
+              <h2 id="chakraDiagramTitle" class="section-title">Diagrama</h2>
+              <img src="${state.language === "en" ? "icones/gemini_diagram_en.jpeg" : "icones/gemini_diagram_pt.jpeg"}" alt="${state.language === "en" ? "Seven chakra diagram" : "Diagrama dos sete chakras"}" />
+            </section>
             ${CHAKRAS_CATALOG.map((c) => renderLearningChakraDetails(c)).join("")}
           `;
         } else {
-          let ordered = [...CHAKRAS_CATALOG];
-          if (state.diagramDirection === "ground") ordered = [...CHAKRAS_CATALOG].reverse();
-          if (state.diagramScope === "lower3") ordered = ordered.filter((c) => c.id <= 3);
-
           subContent = `
             <section class="card" style="margin-bottom:12px;">
               <h2 class="section-title">Descubra seus pontos de atenção</h2>
@@ -5841,7 +6329,6 @@
                     </div>
                     <p class="med-card-summary">${c.summary}</p>
                     <div class="med-card-controls">
-                      <span class="frequency-tag" style="--chakra-color:${c.color}">${getChakraFreq(c)} Hz</span>
                       <button type="button" class="btn btn-primary btn-sm open-chakra-detail" data-chakra-id="${c.id}">Explorar chakra</button>
                     </div>
                   </article>
@@ -5849,34 +6336,6 @@
               }).join("")}
             </section>
 
-            <section class="card" style="margin-top:12px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                <div>
-                  <h2 class="section-title" style="margin-bottom:2px;">Diagrama</h2>
-                  <h3 class="section-title" style="margin-bottom:2px; font-size:0.95rem;">Eixo energético central</h3>
-                  <div class="section-desc" style="margin:0;">Ida, fluxo calmo; Pingala, fluxo ativo; Sushumna, canal central.</div>
-                </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-sm ${state.diagramDirection === "ascend" ? "btn-primary" : ""}" id="dirAscendBtn">Ascendente (1–7)</button>
-                  <button type="button" class="btn btn-sm ${state.diagramDirection === "ground" ? "btn-primary" : ""}" id="dirGroundBtn">Aterramento (7–1)</button>
-                  <button type="button" class="btn btn-sm ${state.diagramScope === "lower3" ? "btn-primary" : ""}" id="scopeLowerBtn">Exibir 1–3</button>
-                </div>
-              </div>
-              <div class="nadi-axis">
-                ${ordered.map((c) => `
-                  <div class="nadi-node open-chakra-detail" data-chakra-id="${c.id}">
-                    <div style="display:flex; align-items:center; gap:10px;">
-                      ${renderChakraIcon(c)}
-                      <div>
-                        <strong>${c.id}. ${getChakraLabel(c)}</strong> <span style="color:var(--text-secondary); font-size:0.82rem;">(${c.sanskrit} • ${c.location})</span>
-                        <div style="font-size:0.78rem; color:var(--text-secondary);">Mantra <strong data-preserve-case>${c.mantra}</strong> • ${getChakraFreq(c)} Hz • Elemento ${c.element} • ${state.chakrasState[c.id].status} • ${state.chakrasState[c.id].levelPct}%</div>
-                      </div>
-                    </div>
-                    <span class="frequency-tag" style="--chakra-color:${c.color}">${getChakraFreq(c)} Hz</span>
-                  </div>
-                `).join("")}
-              </div>
-            </section>
           `;
         }
 
@@ -5890,6 +6349,95 @@
             </div>
           </section>
           ${subContent}
+        `;
+      }
+
+      function renderContributionHeatmap() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const todaySunday = new Date(today);
+        todaySunday.setDate(today.getDate() - today.getDay());
+        const start = new Date(todaySunday);
+        const isMobileHeatmap = window.matchMedia("(max-width: 600px)").matches;
+        const weekCount = isMobileHeatmap ? 9 : 13;
+        start.setDate(start.getDate() - ((weekCount - 1) * 7));
+        const counts = {};
+        (state.sessions || []).forEach((session) => {
+          if (!session.dateKey) return;
+          counts[session.dateKey] = (counts[session.dateKey] || 0) + 1;
+        });
+
+        const dateGrid = [];
+        for (let week = 0; week < weekCount; week++) {
+          const weekDates = [];
+          for (let day = 0; day < 7; day++) {
+            const date = new Date(start);
+            date.setDate(start.getDate() + (week * 7) + day);
+            weekDates.push(date);
+          }
+          dateGrid.push(weekDates);
+        }
+
+        const monthKey = (date) => `${date.getFullYear()}-${date.getMonth()}`;
+        const hasSameMonthNeighbor = (week, day, offsetWeek, offsetDay) => {
+          const neighbor = dateGrid[week + offsetWeek]?.[day + offsetDay];
+          return neighbor ? monthKey(neighbor) === monthKey(dateGrid[week][day]) : false;
+        };
+        const weeks = [];
+        for (let week = 0; week < weekCount; week++) {
+          const cells = [];
+          for (let day = 0; day < 7; day++) {
+            const date = dateGrid[week][day];
+            const key = getDateKey(date);
+            const minutes = Number(state.dailyMinutes[key]) || 0;
+            const level = minutes <= 0 ? 0 : minutes < 10 ? 1 : minutes < 20 ? 2 : minutes < 40 ? 3 : 4;
+            const count = counts[key] || 0;
+            const label = `${key}: ${count} ${count === 1 ? "sessão" : "sessões"}, ${minutes} min`;
+            const boundaryClasses = [
+              !hasSameMonthNeighbor(week, day, -1, 0) ? " month-border-left" : "",
+              !hasSameMonthNeighbor(week, day, 1, 0) ? " month-border-right" : "",
+              !hasSameMonthNeighbor(week, day, 0, -1) ? " month-border-top" : "",
+              !hasSameMonthNeighbor(week, day, 0, 1) ? " month-border-bottom" : ""
+            ].join("");
+            cells.push(`<button type="button" class="contribution-cell level-${level}${boundaryClasses}" data-tooltip="${label}" aria-label="${label}">${minutes ? `${minutes}m` : ""}</button>`);
+          }
+          weeks.push(`<div class="contribution-week">${cells.join("")}</div>`);
+        }
+
+        const monthLabels = [];
+        const monthOffsets = isMobileHeatmap ? [-1, 0] : [-2, -1, 0];
+        monthOffsets.forEach((monthOffset) => {
+          const monthDate = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
+          const monthName = monthDate.toLocaleDateString(state.language === "en" ? "en-US" : "pt-BR", { month: "short" }).replace(".", "");
+          const matchingWeeks = [];
+          dateGrid.forEach((weekDates, weekIndex) => {
+            const targetCount = weekDates.filter((date) =>
+              date.getFullYear() === monthDate.getFullYear() && date.getMonth() === monthDate.getMonth()
+            ).length;
+            const monthCounts = weekDates.reduce((counts, date) => {
+              const key = `${date.getFullYear()}-${date.getMonth()}`;
+              counts[key] = (counts[key] || 0) + 1;
+              return counts;
+            }, {});
+            const isMajorityMonth = targetCount > 0 && targetCount === Math.max(...Object.values(monthCounts));
+            if (isMajorityMonth) {
+              matchingWeeks.push(weekIndex);
+            }
+          });
+          if (matchingWeeks.length) {
+            const firstWeek = matchingWeeks[0];
+            const lastWeek = matchingWeeks[matchingWeeks.length - 1];
+            monthLabels.push(`<span style="grid-column:${firstWeek + 1} / ${lastWeek + 2}; text-align:center">${monthName}</span>`);
+          }
+        });
+
+        return `
+          <div class="contribution-heatmap" role="img" aria-label="${state.language === "en" ? "Session activity heatmap" : "Mapa de calor de sessões"}">
+            <div class="contribution-days" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+            <div class="contribution-grid">${weeks.join("")}</div>
+            <div class="contribution-months" style="--heatmap-weeks:${weekCount}">${monthLabels.join("")}</div>
+            <div class="contribution-tooltip" aria-hidden="true"></div>
+          </div>
         `;
       }
 
@@ -5918,16 +6466,7 @@
             ];
         const unlockedCount = badges.filter((b) => b.current >= b.target).length;
 
-        const now = new Date();
-        const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-        const days30 = Array.from({ length: daysInMonth }, (_, idx) => {
-          const dayNum = idx + 1;
-          const dayDate = new Date(now.getFullYear(), now.getMonth(), dayNum);
-          const mins = Number(state.dailyMinutes[getDateKey(dayDate)]) || 0;
-          const cls = mins >= 20 ? "lvl-3" : mins >= 10 ? "lvl-2" : mins > 0 ? "lvl-1" : "";
-          const isToday = dayNum === now.getDate();
-          return `<div class="heat-cell ${cls} ${isToday ? "today-cell" : ""}" title="Dia ${dayNum}: ${mins} min"><div>${dayNum}</div><div style="font-size:0.65rem; color:var(--text-secondary);">${mins > 0 ? mins + "m" : "-"}</div></div>`;
-        }).join("");
+        const contributionHeatmap = renderContributionHeatmap();
         const learningWeeks = state.language === "en" ? LEARNING_PATH_WEEKS_EN : LEARNING_PATH_WEEKS;
 
         return `
@@ -5949,124 +6488,118 @@
           </section>
 
           <div class="journey-feature-grid">
-          ${(() => {
-            const mastery = getMasteryData();
-            const currentMasteryTitle = getMasteryTitle(mastery.current);
-            const nextText = mastery.next
-              ? state.language === "en"
-                ? `${mastery.metricas.minutos}/${mastery.next.metas.minutos} min · ${mastery.metricas.sessoes}/${mastery.next.metas.sessoes} sessions · ${mastery.metricas.melhorSequencia}/${mastery.next.metas.sequenciaDias} days`
-                : `${mastery.metricas.minutos}/${mastery.next.metas.minutos} min · ${mastery.metricas.sessoes}/${mastery.next.metas.sessoes} sessões · ${mastery.metricas.melhorSequencia}/${mastery.next.metas.sequenciaDias} dias`
-              : state.language === "en" ? "All mastery goals completed" : "Todas as metas de maestria concluídas";
-            return `
-              <section class="mastery-card">
-                <div class="mastery-heading">
-                  <div>
-                    <h2 class="section-title" data-preserve-case>${state.language === "en" ? "Mastery Score" : "Score de Maestria"}</h2>
-                    <strong style="color:${mastery.current.cor};" data-preserve-case>${currentMasteryTitle}</strong>
-                  </div>
-                  <div class="mastery-heading-actions">
-                    <button type="button" class="btn btn-sm" id="shareMasteryBtn">
-                      <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
-                      Compartilhar
-                    </button>
-                    ${renderJourneyAssetIcon(getMasteryIconFile(mastery.current), state.language === "en" ? `Level ${currentMasteryTitle}` : `Nível ${currentMasteryTitle}`)}
-                  </div>
-                </div>
-                <div class="progress-track"><div class="progress-fill" style="width:${mastery.nextProgress}%; background:${mastery.current.cor};"></div></div>
-                <p class="section-desc" style="margin-top:8px;" data-preserve-case>${nextText}</p>
-                <div class="badge-grid" style="margin-top:12px;">
-                  ${MASTERY_LEVELS.map((level) => {
-                    const progress = calcularProgressoMaestria(level, mastery.metricas);
-                    const masteryTitle = getMasteryTitle(level);
-                    return `
-                      <div class="badge-card ${progress.desbloqueado ? "" : "locked"}">
-                        ${renderJourneyAssetIcon(progress.desbloqueado ? getMasteryIconFile(level) : "locked-overlay.svg", masteryTitle)}
-                        <strong style="color:${level.cor};" data-preserve-case>${masteryTitle}</strong>
-                        <span class="chip">${progress.percentual}%</span>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              </section>
-            `;
-          })()}
-
-          <section class="card">
-            <h2 class="section-title">Conquistas (${unlockedCount} de ${badges.length} desbloqueadas)</h2>
-            <div class="badge-grid">
-              ${badges.map((b) => {
-                const pct = Math.min(100, Math.round((b.current / b.target) * 100));
-                const done = b.current >= b.target;
+            <div class="journey-sessions-column">
+              ${(() => {
+                const mastery = getMasteryData();
+                const currentMasteryTitle = getMasteryTitle(mastery.current);
+                const nextText = mastery.next
+                  ? state.language === "en"
+                    ? `${mastery.metricas.minutos}/${mastery.next.metas.minutos} min · ${mastery.metricas.sessoes}/${mastery.next.metas.sessoes} sessions · ${mastery.metricas.melhorSequencia}/${mastery.next.metas.sequenciaDias} days`
+                    : `${mastery.metricas.minutos}/${mastery.next.metas.minutos} min · ${mastery.metricas.sessoes}/${mastery.next.metas.sessoes} sessões · ${mastery.metricas.melhorSequencia}/${mastery.next.metas.sequenciaDias} dias`
+                  : state.language === "en" ? "All mastery goals completed" : "Todas as metas de maestria concluídas";
                 return `
-                  <div class="badge-card ${done ? "" : "locked"}">
-                    ${renderJourneyAssetIcon(done ? b.icon : "locked-overlay.svg", done ? b.title : "Conquista bloqueada")}
-                    <strong>${b.title}</strong>
-                    <p>${b.desc}</p>
-                    <span class="chip ${done ? "chip-awakened" : ""}">${done ? "Concluída" : `${b.current}/${b.target}`}</span>
-                    <div class="progress-track" style="width:100%;"><div class="progress-fill" style="width:${pct}%"></div></div>
-                    ${done ? `<button type="button" class="btn btn-sm share-badge-btn" data-badge-id="${b.id}"><svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>Compartilhar conquista</button>` : ""}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </section>
-          </div>
-
-          <div class="journey-progress-grid">
-            <section class="card">
-              <div class="section-heading"><div><h2 class="section-title">Equilíbrio e progresso dos chakras</h2></div></div>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                ${CHAKRAS_CATALOG.map((c) => {
-                  const st = state.chakrasState[c.id];
-                  return `
-                    <div style="background:var(--bg-surface); padding:10px 12px; border-radius:10px;">
-                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <strong>${getChakraLabel(c)}</strong>
-                        <div style="display:flex; gap:6px; align-items:center;">
-                          <span style="font-size:0.78rem; color:var(--text-secondary);">${st.totalMinutes} min · ${st.totalSessions} sessões</span>
-                          <span class="chip chip-${st.status.toLowerCase()}">${st.status} • ${st.levelPct}%</span>
-                        </div>
+                  <section class="mastery-card">
+                    <div class="mastery-heading">
+                      <div>
+                        <h2 class="section-title" data-preserve-case>${state.language === "en" ? "Mastery" : "Maestria"}</h2>
+                        <strong style="color:${mastery.current.cor};" data-preserve-case>${currentMasteryTitle}</strong>
                       </div>
-                      <div class="progress-track"><div class="progress-fill" style="width:${st.levelPct}%"></div></div>
+                      <div class="mastery-heading-actions">
+                        <button type="button" class="btn btn-sm" id="shareMasteryBtn">
+                          <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+                          Compartilhar
+                        </button>
+                        ${renderJourneyAssetIcon(getMasteryIconFile(mastery.current), state.language === "en" ? `Level ${currentMasteryTitle}` : `Nível ${currentMasteryTitle}`)}
+                      </div>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${mastery.nextProgress}%; background:${mastery.current.cor};"></div></div>
+                    <p class="section-desc" style="margin-top:8px;" data-preserve-case>${nextText} · ${mastery.nextProgress}%</p>
+                    <div class="badge-grid" style="margin-top:12px;">
+                      ${MASTERY_LEVELS.map((level) => {
+                        const progress = calcularProgressoMaestria(level, mastery.metricas);
+                        const masteryTitle = getMasteryTitle(level);
+                        return `
+                          <div class="badge-card ${progress.desbloqueado ? "" : "locked"}">
+                            ${renderJourneyAssetIcon(progress.desbloqueado ? getMasteryIconFile(level) : "locked-overlay.svg", masteryTitle)}
+                            <strong style="color:${level.cor};" data-preserve-case>${masteryTitle}</strong>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </section>
+                `;
+              })()}
+              <section class="card sessions-card">
+                <div class="sessions-heading">
+                  <div class="sessions-heading-copy">
+                    <h2 class="section-title">${state.language === "en" ? "Sessions" : "Sessões"}</h2>
+                    <p class="section-desc">${state.language === "en" ? "Best streak" : "Melhor sequência"}: ${state.bestStreak} ${state.bestStreak === 1 ? (state.language === "en" ? "day" : "dia") : (state.language === "en" ? "days" : "dias")}</p>
+                  </div>
+                </div>
+                ${contributionHeatmap}
+              </section>
+            </div>
+            <section class="card">
+              <h2 class="section-title">Conquistas (${unlockedCount} de ${badges.length} desbloqueadas)</h2>
+              <div class="badge-grid">
+                ${badges.map((b) => {
+                  const pct = Math.min(100, Math.round((b.current / b.target) * 100));
+                  const done = b.current >= b.target;
+                  return `
+                    <div class="badge-card ${done ? "" : "locked"}">
+                      ${renderJourneyAssetIcon(done ? b.icon : "locked-overlay.svg", done ? b.title : "Conquista bloqueada")}
+                      <strong>${b.title}</strong>
+                      <p>${b.desc}</p>
+                      <span class="chip ${done ? "chip-awakened" : ""}">${done ? "Concluída" : `${b.current}/${b.target}`}</span>
+                      <div class="progress-track" style="width:100%;"><div class="progress-fill" style="width:${pct}%"></div></div>
+                      ${done ? `<button type="button" class="btn btn-sm share-badge-btn" data-badge-id="${b.id}"><svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>Compartilhar conquista</button>` : ""}
                     </div>
                   `;
                 }).join("")}
               </div>
             </section>
-
-            <section class="card">
-              <h2 class="section-title">Mapa mensal de práticas</h2>
-              <p class="section-desc">Distribuição de minutos praticados ao longo do mês.</p>
-              <div class="heatmap-grid">${days30}</div>
-            </section>
           </div>
 
-          <section class="card">
-            <h2 class="section-title">Desafios de sadhana</h2>
-            <div class="grid-auto">
-              ${CHALLENGES.map((ch) => {
-                const selected = state.activeChallengeId === ch.id;
-                return `
-                  <div style="background:var(--bg-surface); padding:12px; border-radius:10px; border:1px solid ${selected ? "var(--accent)" : "var(--border-subtle)"};">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                      <strong>${ch.title}</strong>
-                      <span class="chip">${ch.durationLabel}</span>
-                    </div>
-                    <p style="font-size:0.8rem; color:var(--text-secondary); margin:6px 0 10px;">${ch.desc}</p>
-                    <button type="button" class="btn btn-sm ${selected ? "btn-primary" : ""} select-challenge-btn" data-challenge-id="${ch.id}">
-                      ${selected ? "Desafio ativo" : "Selecionar desafio"}
-                    </button>
-                    ${selected && state.challengeDay >= ch.days ? `
-                      <button type="button" class="btn btn-sm share-challenge-btn" data-challenge-id="${ch.id}">
-                        <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
-                        Compartilhar conquista
+          <div class="journey-progress-grid">
+            <section class="card">
+              <div class="section-heading"><div><h2 class="section-title">Equilíbrio e progresso dos chakras</h2></div></div>
+              <div class="journey-chakra-rings">
+                ${CHAKRAS_CATALOG.map((c) => {
+                  const st = state.chakrasState[c.id];
+                  return `
+                    <article class="journey-chakra-ring" style="--chakra-color:${c.color};">
+                      <span class="chakra-progress-ring" style="--progress:${st.levelPct * 3.6}deg;">
+                        ${renderChakraIcon(c)}
+                      </span>
+                      <strong>${getChakraLabel(c)}</strong>
+                      <span>${st.totalMinutes} min · ${st.totalSessions} sessões</span>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+
+            <section class="card journey-challenges-standalone">
+              <h2 class="section-title">Desafios de sadhana</h2>
+              <div class="grid-auto">
+                ${CHALLENGES.map((ch) => {
+                  const selected = state.activeChallengeId === ch.id;
+                  return `
+                    <div style="background:var(--bg-surface); padding:12px; border-radius:10px; border:1px solid ${selected ? "var(--accent)" : "var(--border-subtle)"};">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <strong>${ch.title}</strong>
+                        <span class="chip">${ch.durationLabel}</span>
+                      </div>
+                      <p style="font-size:0.8rem; color:var(--text-secondary); margin:6px 0 10px;">${ch.desc}</p>
+                      <button type="button" class="btn btn-sm ${selected ? "btn-primary" : ""} select-challenge-btn" data-challenge-id="${ch.id}">
+                        ${selected ? "Desafio ativo" : "Selecionar desafio"}
                       </button>
-                    ` : ""}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </section>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          </div>
 
           <section class="card">
             <h2 class="section-title" data-preserve-case>${state.language === "en" ? "30-Day Learning Path" : "Trilha de aprendizado · 30 dias"}</h2>
@@ -6315,7 +6848,7 @@
 
         titleEl.classList.add("chakra-detail-title");
         titleEl.setAttribute("data-preserve-case", "");
-        titleEl.textContent = `${getChakraLabel(c)} (${c.sanskrit}) · ${c.solfeggioHz} Hz`;
+        titleEl.textContent = getChakraLabel(c);
 
         function drawPopup() {
           bodyEl.innerHTML = `
@@ -6914,14 +7447,28 @@
 
         const shareBtn = document.getElementById("shareAffirmationBtn");
         if (shareBtn) {
-          shareBtn.onclick = () => {
+          shareBtn.onclick = async () => {
             const ch = getChakraById(getFocusChakraId());
-            const text = localizeText(`${getChakraLabel(ch)} — "${getDailyAffirmation(ch)}" (Mantra ${ch.mantra})`);
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(() => showToast("Intenção copiada!")).catch(() => showToast(text));
-            } else {
-              showToast(text);
-            }
+            const affirmation = getDailyAffirmation(ch);
+            await createShareCard({
+              title: state.language === "en" ? "Daily Intention" : "Intenção de hoje",
+              subtitle: getChakraLabel(ch),
+              lines: [`“${affirmation}”`, `Mantra ${ch.mantra}`],
+              filename: "intencao-chakra-sadhana.jpg"
+            });
+          };
+        }
+
+        const shareReflectionBtn = document.getElementById("shareReflectionBtn");
+        if (shareReflectionBtn) {
+          shareReflectionBtn.onclick = async () => {
+            const quote = REFLECTIONS[state.quoteIndex % REFLECTIONS.length][state.language];
+            await createShareCard({
+              title: state.language === "en" ? "Reflection" : "Reflexão",
+              subtitle: quote.attribution,
+              lines: [`“${quote.text}”`],
+              filename: "reflexao-chakra-sadhana.jpg"
+            });
           };
         }
 
@@ -6929,9 +7476,9 @@
           btn.onclick = () => audioEngine.toggleAmbient(btn.dataset.soundId);
         });
 
-        const quoteCard = document.getElementById("quoteCard");
-        if (quoteCard) {
-          quoteCard.onclick = () => {
+        const nextReflectionBtn = document.getElementById("nextReflectionBtn");
+        if (nextReflectionBtn) {
+          nextReflectionBtn.onclick = () => {
             state.quoteIndex = getRandomReflectionIndex(state.quoteIndex);
             saveState(state);
             renderApp();
