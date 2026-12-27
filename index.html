@@ -5362,23 +5362,70 @@
         canvas.width = 1080;
         canvas.height = 1080;
         const ctx = canvas.getContext("2d");
+        const wrapText = (text, maxWidth, font) => {
+          ctx.font = font;
+          const words = String(text).split(/\s+/).filter(Boolean);
+          const result = [];
+          let line = "";
+          words.forEach((word) => {
+            const candidate = line ? `${line} ${word}` : word;
+            if (ctx.measureText(candidate).width <= maxWidth) {
+              line = candidate;
+              return;
+            }
+            if (line) result.push(line);
+            if (ctx.measureText(word).width <= maxWidth) {
+              line = word;
+              return;
+            }
+            let fragment = "";
+            Array.from(word).forEach((character) => {
+              const next = fragment + character;
+              if (fragment && ctx.measureText(next).width > maxWidth) {
+                result.push(fragment);
+                fragment = character;
+              } else {
+                fragment = next;
+              }
+            });
+            line = fragment;
+          });
+          if (line) result.push(line);
+          return result.length ? result : [""];
+        };
+        const fitWrappedText = (text, maxWidth, startSize, minSize, fontWeight) => {
+          let size = startSize;
+          let wrapped = [];
+          for (; size >= minSize; size -= 2) {
+            wrapped = wrapText(text, maxWidth, `${fontWeight} ${size}px Figtree, system-ui, sans-serif`);
+            if (wrapped.length <= 2) break;
+          }
+          return { size, lines: wrapped };
+        };
         ctx.fillStyle = "#151718";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = "#df786b";
         ctx.fillRect(0, 0, canvas.width, 18);
         ctx.fillStyle = "#f3f0e9";
         ctx.textAlign = "center";
-        ctx.font = "700 64px Figtree, system-ui, sans-serif";
-        ctx.fillText(title, 540, 150);
+        const titleLayout = fitWrappedText(title, 840, 64, 38, 700);
+        ctx.font = `${700} ${titleLayout.size}px Figtree, system-ui, sans-serif`;
+        titleLayout.lines.forEach((line, index) => {
+          ctx.fillText(line, 540, 138 + index * (titleLayout.size * 1.12));
+        });
         ctx.fillStyle = "#c1bdb5";
-        ctx.font = "500 34px Figtree, system-ui, sans-serif";
-        ctx.fillText(subtitle, 540, 210);
+        const subtitleLayout = fitWrappedText(subtitle, 840, 34, 24, 500);
+        ctx.font = `${500} ${subtitleLayout.size}px Figtree, system-ui, sans-serif`;
+        const subtitleStartY = titleLayout.lines.length > 1 ? 250 : 210;
+        subtitleLayout.lines.forEach((line, index) => {
+          ctx.fillText(line, 540, subtitleStartY + index * (subtitleLayout.size * 1.18));
+        });
 
         if (iconSrc) {
           try {
             await new Promise((resolve, reject) => {
               const img = new Image();
-              img.onload = () => { ctx.drawImage(img, 390, 250, 300, 300); resolve(); };
+              img.onload = () => { ctx.drawImage(img, 390, 330, 300, 300); resolve(); };
               img.onerror = reject;
               img.src = iconSrc;
             });
@@ -5386,10 +5433,23 @@
         }
 
         ctx.textAlign = "left";
-        ctx.font = "600 38px Figtree, system-ui, sans-serif";
-        lines.forEach((line, index) => {
-          ctx.fillStyle = index % 2 === 0 ? "#f3f0e9" : "#c1bdb5";
-          ctx.fillText(line, 120, 650 + index * 70);
+        const contentStartY = iconSrc ? 670 : 590;
+        let contentFontSize = 38;
+        let wrappedContent = [];
+        for (; contentFontSize >= 18; contentFontSize -= 2) {
+          const font = `600 ${contentFontSize}px Figtree, system-ui, sans-serif`;
+          wrappedContent = [];
+          lines.forEach((line, index) => {
+            wrappedContent.push(...wrapText(line, 840, font).map((text) => ({ text, index })));
+          });
+          const lineHeight = contentFontSize * 1.25;
+          if (contentStartY + wrappedContent.length * lineHeight <= 930) break;
+        }
+        const contentLineHeight = contentFontSize * 1.25;
+        wrappedContent.forEach((item, index) => {
+          ctx.fillStyle = item.index % 2 === 0 ? "#f3f0e9" : "#c1bdb5";
+          ctx.font = `600 ${contentFontSize}px Figtree, system-ui, sans-serif`;
+          ctx.fillText(item.text, 120, contentStartY + index * contentLineHeight);
         });
         ctx.fillStyle = "#9575CD";
         ctx.font = "700 30px Figtree, system-ui, sans-serif";
