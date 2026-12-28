@@ -494,57 +494,203 @@
       height: 15px;
       flex: 0 0 15px;
     }
-    .learning-path-grid { margin-top: 14px; }
-    .learning-week {
-      padding: 14px;
+    .grid-auto.learning-path-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
+      align-content: stretch;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .journey-learning-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .sadhana-tracking-card {
+      height: 100%;
+    }
+    .sadhana-tracking-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .sadhana-tracking-summary div {
+      padding: 10px;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       background: var(--bg-surface);
+      text-align: center;
     }
-    .learning-week summary {
-      cursor: pointer;
+    .sadhana-tracking-summary strong,
+    .sadhana-tracking-summary span { display: block; }
+    .sadhana-tracking-summary strong { font-size: 1.15rem; }
+    .sadhana-tracking-summary span {
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+    }
+    .sadhana-period-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .sadhana-period-tabs .btn { width: 100%; }
+    .sadhana-habit-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .sadhana-habit-day {
+      aspect-ratio: 1;
+      min-width: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      font-size: clamp(0.58rem, 1vw, 0.72rem);
+      font-weight: 800;
+      line-height: 1;
+    }
+    .sadhana-habit-day.complete {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #151718;
+    }
+    .sadhana-habit-day.zero {
+      color: var(--bg-surface);
+    }
+    .sadhana-habit-day.partial {
+      background: color-mix(in srgb, var(--accent) 35%, var(--bg-surface));
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border-subtle));
+    }
+    .sadhana-habit-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      color: var(--text-secondary);
+      font-size: 0.68rem;
+    }
+    .sadhana-ritual-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .sadhana-ritual-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+    }
+    .sadhana-ritual-row strong {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 0.78rem;
+    }
+    .sadhana-ritual-row span {
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+    .learning-week {
+      align-self: stretch;
+      min-height: 190px;
+      height: 100%;
+      padding: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      width: 100%;
       color: var(--text-primary);
+      text-align: left;
+      font-family: inherit;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
     }
-    .learning-week summary::marker { color: var(--accent-text); }
+    .learning-week-button {
+      cursor: pointer;
+    }
+    .learning-week-detail-button {
+      display: inline-flex;
+      width: auto;
+      margin: 8px 0 6px;
+    }
+    .learning-week-button:hover { border-color: var(--accent); }
     .learning-week-heading {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
     }
-    .learning-week-heading strong { display: block; margin: 6px 0 3px; }
+    .learning-week-heading > div > .chip {
+      display: block;
+      width: max-content;
+    }
+    .learning-week-heading strong {
+      display: block;
+      margin: 5px 0 2px;
+      line-height: 1.25;
+    }
     .learning-week-heading p,
     .learning-week-summary {
       color: var(--text-secondary);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
+      line-height: 1.45;
     }
-    .learning-week-summary { margin-top: 7px; }
-    .learning-days {
+    .learning-week-summary { margin-top: 5px; }
+    .learning-week-modal {
+      width: min(820px, calc(100vw - 32px)) !important;
+    }
+    .modal-learning-plan {
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .learning-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
       list-style: none;
       margin-top: 12px;
     }
-    .learning-day {
-      padding: 10px 0;
-      border-top: 1px solid var(--border-subtle);
+    .learning-plan-day {
+      padding: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
     }
-    .learning-day-heading {
+    .learning-plan-day-heading {
       display: flex;
       align-items: baseline;
       gap: 8px;
     }
-    .learning-day-number {
+    .learning-plan-day-number {
       flex: 0 0 auto;
       color: var(--accent-text);
       font-size: 0.76rem;
       font-weight: 700;
     }
-    .learning-day p,
-    .learning-day small {
+    .learning-plan-day p,
+    .learning-plan-day small {
       display: block;
       margin-top: 4px;
       color: var(--text-secondary);
       font-size: 0.78rem;
       line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .learning-plan-grid { grid-template-columns: 1fr; }
     }
 
     /* Gráfico semanal */
@@ -696,11 +842,74 @@
     }
 
     .sessions-heading {
-      display: block;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 8px;
+    }
+
+    .sessions-heading .btn {
+      flex: 0 0 auto;
+    }
+
+    .modal-panel.report-modal {
+      width: min(920px, calc(100vw - 32px)) !important;
+      max-height: calc(100vh - 32px);
+    }
+
+    .sessions-report {
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: min(68vh, 620px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .sessions-report table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.86rem;
+    }
+
+    .sessions-report th,
+    .sessions-report td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .sessions-report th:nth-child(1),
+    .sessions-report td:nth-child(1) { width: 22%; }
+
+    .sessions-report th:nth-child(2),
+    .sessions-report td:nth-child(2) { width: 36%; }
+
+    .sessions-report th:nth-child(3),
+    .sessions-report td:nth-child(3) { width: 29%; }
+
+    .sessions-report th:nth-child(4),
+    .sessions-report td:nth-child(4) { width: 13%; text-align: right; }
+
+    .sessions-report th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      z-index: 1;
+    }
+
+    .sessions-report td {
+      color: var(--text-secondary);
+    }
+
+    .sessions-report-empty {
+      margin: 0;
+      padding: 28px 16px;
+      color: var(--text-secondary);
+      text-align: center;
     }
 
     .sessions-heading-copy {
@@ -747,6 +956,24 @@
     }
 
     @media (max-width: 600px) {
+      .sessions-report th,
+      .sessions-report td {
+        padding: 8px 6px;
+        font-size: 0.76rem;
+      }
+
+      .journey-learning-layout {
+        grid-template-columns: 1fr;
+      }
+      .grid-auto.learning-path-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+      .learning-week { min-height: 160px; }
+      .sadhana-tracking-card {
+        position: static;
+      }
+
       .contribution-heatmap {
         grid-template-columns: 20px minmax(0, 1fr);
         gap: 3px;
@@ -2236,7 +2463,8 @@
     }
 
     .reflection-actions .btn {
-      display: inline-flex;
+      display: flex;
+      width: max-content;
       align-items: center;
       justify-content: center;
       gap: 8px;
@@ -3873,12 +4101,14 @@
     .attribution-list {
       display: grid;
       gap: var(--space-md);
-      max-width: 720px;
+      width: 100%;
+      max-width: none;
     }
 
     .attribution-item {
       display: grid;
       gap: 8px;
+      width: 100%;
     }
 
     .attribution-item p {
@@ -6097,7 +6327,6 @@
           dateKey: today,
           label: "Hoje"
         });
-        if (state.sessions.length > 30) state.sessions.length = 30;
 
         recordChallengeDay(today);
         refreshStreaks();
@@ -6693,6 +6922,7 @@
                     <h2 class="section-title">${state.language === "en" ? "Sessions" : "Sessões"}</h2>
                     <p class="section-desc">${state.language === "en" ? "Best streak" : "Melhor sequência"}: ${state.bestStreak} ${state.bestStreak === 1 ? (state.language === "en" ? "day" : "dia") : (state.language === "en" ? "days" : "dias")}</p>
                   </div>
+                  <button type="button" class="btn btn-sm" id="openSessionsReportBtn">${state.language === "en" ? "View all practices" : "Ver todas as práticas"}</button>
                 </div>
                 ${contributionHeatmap}
               </section>
@@ -6759,40 +6989,107 @@
             </section>
           </div>
 
-          <section class="card">
-            <h2 class="section-title" data-preserve-case>${state.language === "en" ? "30-Day Learning Path" : "Trilha de aprendizado · 30 dias"}</h2>
-            <p class="section-desc" data-preserve-case>${state.language === "en"
-              ? "A flexible guide: set aside about 10 minutes each day for practice and a few more for reflection. Adjust the pace to fit your routine."
-              : "Um roteiro flexível: reserve cerca de 10 minutos por dia para a prática e mais alguns minutos para a reflexão. Ajuste o ritmo conforme sua rotina."}</p>
-            <div class="grid-auto learning-path-grid" data-preserve-case>
-              ${learningWeeks.map((w) => `
-                <details class="learning-week">
-                  <summary>
-                    <div class="learning-week-heading">
-                      <div>
-                        <span class="chip">${w.range}</span>
-                        <strong>${w.week} · ${w.title}</strong>
-                        <p>${w.focus}</p>
+          ${(() => {
+            const ritualsDone = state.ritualsDone && typeof state.ritualsDone === "object" ? state.ritualsDone : {};
+            const activePeriod = ["morning", "evening"].includes(state.ritualPeriod) ? state.ritualPeriod : "morning";
+            const periodRituals = RITUALS_TEMPLATES[activePeriod] || RITUALS_TEMPLATES.morning;
+            let completedDays = 0;
+            let completedRituals = 0;
+            const habitDays = [];
+            for (let offset = -29; offset <= 0; offset += 1) {
+              const dateKey = getTodayKey(offset);
+              const doneMap = ritualsDone[dateKey]?.[activePeriod] || {};
+              const completedCount = periodRituals.filter((ritual) => Boolean(doneMap[ritual.id])).length;
+              if (completedCount > 0) completedDays += 1;
+              completedRituals += completedCount;
+              habitDays.push({ dateKey, completedCount });
+            }
+            const completionPercent = periodRituals.length
+              ? Math.round((completedRituals / (30 * periodRituals.length)) * 100)
+              : 0;
+            const ritualCounts = periodRituals.map((ritual) => {
+              const completedCount = Object.values(ritualsDone).reduce((total, periods) => (
+                total + (Boolean(periods?.[activePeriod]?.[ritual.id]) ? 1 : 0)
+              ), 0);
+              return { ritual, completedCount };
+            });
+            const completeRitualDates = Object.keys(ritualsDone)
+              .filter((dateKey) => periodRituals.length > 0 && periodRituals.every((ritual) => Boolean(ritualsDone[dateKey]?.[activePeriod]?.[ritual.id])))
+              .sort();
+            let bestRitualStreak = 0;
+            let runningRitualStreak = 0;
+            let previousDate = null;
+            completeRitualDates.forEach((dateKey) => {
+              const parts = dateKey.split("-").map(Number);
+              const date = parts.length === 3 ? new Date(parts[0], parts[1] - 1, parts[2]) : null;
+              if (!date || Number.isNaN(date.getTime())) return;
+              if (previousDate) {
+                const differenceDays = Math.round((date - previousDate) / 86400000);
+                runningRitualStreak = differenceDays === 1 ? runningRitualStreak + 1 : 1;
+              } else {
+                runningRitualStreak = 1;
+              }
+              previousDate = date;
+              bestRitualStreak = Math.max(bestRitualStreak, runningRitualStreak);
+            });
+            const isEnglish = state.language === "en";
+            return `
+              <div class="journey-learning-layout">
+                <section class="card sadhana-tracking-card">
+                  <h2 class="section-title">${isEnglish ? "Sadhana ritual tracking" : "Acompanhamento do Ritual de sadhana"}</h2>
+                  <p class="section-desc">${isEnglish ? "Your habit over the last 30 days." : "Seu hábito nos últimos 30 dias."}</p>
+                  <div class="sadhana-period-tabs" aria-label="${isEnglish ? "Ritual period" : "Período do ritual"}">
+                    <button type="button" class="btn btn-sm ${activePeriod === "morning" ? "btn-primary" : ""}" data-sadhana-period="morning">${isEnglish ? "Morning" : "Manhã"}</button>
+                    <button type="button" class="btn btn-sm ${activePeriod === "evening" ? "btn-primary" : ""}" data-sadhana-period="evening">${isEnglish ? "Evening" : "Noite"}</button>
+                  </div>
+                  <div class="sadhana-tracking-summary">
+                    <div><strong>${completedDays}</strong><span>${isEnglish ? "active days" : "dias ativos"}</span></div>
+                    <div><strong>${completionPercent}%</strong><span>${isEnglish ? "30-day completion" : "conclusão em 30 dias"}</span></div>
+                    <div><strong>${bestRitualStreak}</strong><span>${isEnglish ? "best streak" : "maior sequência"}</span></div>
+                  </div>
+                  <div class="sadhana-habit-grid" aria-label="${isEnglish ? "30-day ritual habit" : "Hábito ritual dos últimos 30 dias"}">
+                    ${habitDays.map((day) => {
+                      const ratio = periodRituals.length ? day.completedCount / periodRituals.length : 0;
+                      const status = ratio >= 1 ? "complete" : ratio > 0 ? "partial" : "";
+                      const zeroStatus = day.completedCount === 0 ? "zero" : "";
+                      const title = `${day.dateKey}: ${day.completedCount}/${periodRituals.length}`;
+                      return `<span class="sadhana-habit-day ${status} ${zeroStatus}" title="${escapeHTML(title)}" aria-label="${escapeHTML(title)}">${day.completedCount}</span>`;
+                    }).join("")}
+                  </div>
+                  <div class="sadhana-habit-legend"><span>${isEnglish ? "29 days ago" : "Há 29 dias"}</span><span>${isEnglish ? "Today" : "Hoje"}</span></div>
+                  <div class="sadhana-ritual-list">
+                    ${ritualCounts.map(({ ritual, completedCount }) => `
+                      <div class="sadhana-ritual-row">
+                        <strong>${escapeHTML(ritual.title)}</strong>
+                        <span>${completedCount}× ${isEnglish ? "completed" : "concluído"}</span>
                       </div>
-                    </div>
-                    <p class="learning-week-summary">${w.desc}</p>
-                  </summary>
-                  <ol class="learning-days">
-                    ${w.days.map((day) => `
-                      <li class="learning-day">
-                        <div class="learning-day-heading">
-                          <span class="learning-day-number">${state.language === "en" ? "Day" : "Dia"} ${day.day}</span>
-                          <strong>${day.title}</strong>
-                        </div>
-                        <p>${day.practice}</p>
-                        <small>${state.language === "en" ? "Reflect:" : "Para refletir:"} ${day.prompt}</small>
-                      </li>
                     `).join("")}
-                  </ol>
-                </details>
-              `).join("")}
-            </div>
-          </section>
+                  </div>
+                </section>
+                <section class="card">
+                  <h2 class="section-title" data-preserve-case>${isEnglish ? "30-Day Learning Path" : "Trilha de aprendizado · 30 dias"}</h2>
+                  <p class="section-desc" data-preserve-case>${isEnglish
+                    ? "A flexible guide: set aside about 10 minutes each day for practice and a few more for reflection. Adjust the pace to fit your routine."
+                    : "Um roteiro flexível: reserve cerca de 10 minutos por dia para a prática e mais alguns minutos para a reflexão. Ajuste o ritmo conforme sua rotina."}</p>
+                  <div class="grid-auto learning-path-grid" data-preserve-case>
+                    ${learningWeeks.map((w) => `
+                      <article class="learning-week">
+                          <div class="learning-week-heading">
+                            <div>
+                              <span class="chip">${w.range}</span>
+                              <button type="button" class="btn btn-sm learning-week-detail-button" data-learning-week="${escapeHTML(w.week)}">${isEnglish ? "Detail plan" : "Detalhar plano"}</button>
+                              <strong>${w.week} · ${w.title}</strong>
+                              <p>${w.focus}</p>
+                            </div>
+                          </div>
+                          <p class="learning-week-summary">${w.desc}</p>
+                      </article>
+                    `).join("")}
+                  </div>
+                </section>
+              </div>
+            `;
+          })()}
         `;
       }
 
@@ -7605,7 +7902,7 @@
         const backdrop = document.getElementById("modalBackdrop");
         const panel = document.getElementById("modalPanel");
         if (panel) {
-          panel.classList.remove("meditation-modal", "reflection-modal");
+          panel.classList.remove("meditation-modal", "reflection-modal", "report-modal", "learning-week-modal");
           panel.style.removeProperty("width");
           panel.style.removeProperty("height");
         }
@@ -7666,6 +7963,98 @@
       function bindViewEvents() {
         const container = document.getElementById("viewContainer");
         if (!container) return;
+
+        container.querySelectorAll("[data-learning-week]").forEach((button) => {
+          button.onclick = () => {
+            const learningWeeks = state.language === "en" ? LEARNING_PATH_WEEKS_EN : LEARNING_PATH_WEEKS;
+            const week = learningWeeks.find((item) => item.week === button.dataset.learningWeek);
+            if (!week) return;
+            const isEnglish = state.language === "en";
+            const backdrop = document.getElementById("modalBackdrop");
+            const panel = document.getElementById("modalPanel");
+            const titleEl = document.getElementById("modalTitle");
+            const bodyEl = document.getElementById("modalBody");
+            titleEl.textContent = `${week.week} · ${week.title}`;
+            panel.classList.add("learning-week-modal");
+            bodyEl.innerHTML = `
+              <div class="modal-learning-plan">
+                <p class="section-desc">${escapeHTML(week.desc)}</p>
+                <ol class="learning-plan-grid">
+                  ${week.days.map((day) => `
+                    <li class="learning-plan-day">
+                      <div class="learning-plan-day-heading">
+                        <span class="learning-plan-day-number">${isEnglish ? "Day" : "Dia"} ${day.day}</span>
+                        <strong>${escapeHTML(day.title)}</strong>
+                      </div>
+                      <p>${escapeHTML(day.practice)}</p>
+                      <small>${isEnglish ? "Reflect:" : "Para refletir:"} ${escapeHTML(day.prompt)}</small>
+                    </li>
+                  `).join("")}
+                </ol>
+              </div>
+            `;
+            backdrop.classList.add("open");
+          };
+        });
+
+        container.querySelectorAll("[data-sadhana-period]").forEach((btn) => {
+          btn.onclick = () => {
+            const period = btn.dataset.sadhanaPeriod;
+            if (!["morning", "evening"].includes(period)) return;
+            state.ritualPeriod = period;
+            saveState(state);
+            renderApp();
+          };
+        });
+
+        const sessionsReportBtn = container.querySelector("#openSessionsReportBtn");
+        if (sessionsReportBtn) {
+          sessionsReportBtn.onclick = () => {
+            const backdrop = document.getElementById("modalBackdrop");
+            const panel = document.getElementById("modalPanel");
+            const titleEl = document.getElementById("modalTitle");
+            const bodyEl = document.getElementById("modalBody");
+            const sessions = (state.sessions || []).slice().sort((a, b) => String(b.dateKey || "").localeCompare(String(a.dateKey || "")));
+            const isEnglish = state.language === "en";
+            titleEl.textContent = isEnglish ? "Practice report" : "Relatório de práticas";
+            panel.classList.add("report-modal");
+
+            const formatDate = (dateKey) => {
+              if (!dateKey) return "—";
+              const parts = String(dateKey).split("-");
+              if (parts.length !== 3) return dateKey;
+              const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+              return Number.isNaN(date.getTime())
+                ? dateKey
+                : date.toLocaleDateString(isEnglish ? "en-US" : "pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+            };
+            const modeLabel = (mode) => {
+              if (mode === "guided") return isEnglish ? "Guided" : "Guiada";
+              if (mode === "standard") return isEnglish ? "Standard frequency" : "Frequência padrão";
+              return mode || "—";
+            };
+
+            bodyEl.innerHTML = sessions.length
+              ? `<div class="sessions-report"><table>
+                  <thead><tr>
+                    <th>${isEnglish ? "Date" : "Dia"}</th>
+                    <th>${isEnglish ? "Chakra" : "Chakra"}</th>
+                    <th>${isEnglish ? "Mode" : "Modo"}</th>
+                    <th>${isEnglish ? "Minutes" : "Minutos"}</th>
+                  </tr></thead>
+                  <tbody>${sessions.map((session) => `
+                    <tr>
+                      <td>${escapeHTML(formatDate(session.dateKey))}</td>
+                      <td>${escapeHTML(getChakraLabel(getChakraById(Number(session.chakraId))))}</td>
+                      <td>${escapeHTML(modeLabel(session.mode))}</td>
+                      <td>${escapeHTML(String(session.minutes || 0))}</td>
+                    </tr>`).join("")}</tbody>
+                </table></div>`
+              : `<p class="sessions-report-empty">${isEnglish ? "No practices recorded yet." : "Nenhuma prática registrada ainda."}</p>`;
+            localizeDOM(bodyEl);
+            backdrop.classList.add("open");
+          };
+        }
 
         // Home events
         const mBtn = document.getElementById("periodMorningBtn");
@@ -7986,7 +8375,15 @@
           try {
             const parsed = JSON.parse(String(reader.result || "{}"));
             if (parsed && parsed.chakrasState) {
-              state = { ...createDefaultState(), ...parsed };
+              const defaults = createDefaultState();
+              state = { ...defaults, ...parsed };
+              state.chakrasState = { ...defaults.chakrasState, ...(parsed.chakrasState || {}) };
+              state.dailyMinutes = parsed.dailyMinutes && typeof parsed.dailyMinutes === "object" ? parsed.dailyMinutes : {};
+              state.ritualsDone = parsed.ritualsDone && typeof parsed.ritualsDone === "object" ? parsed.ritualsDone : {};
+              state.sessions = Array.isArray(parsed.sessions) ? parsed.sessions : [];
+              state.journalEntries = Array.isArray(parsed.journalEntries) ? parsed.journalEntries : [];
+              state.affirmationIndexByChakra = parsed.affirmationIndexByChakra || {};
+              state.affirmedPhrasesByChakra = parsed.affirmedPhrasesByChakra || {};
               state.language = parsed.language === "en" ? "en" : "pt";
               state.chakraSubTab = ["learning", "journey"].includes(parsed.chakraSubTab)
                 ? parsed.chakraSubTab
