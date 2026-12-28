@@ -2229,6 +2229,19 @@
       text-align: center;
     }
 
+    .reflection-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    .reflection-actions .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
     #modalTitle {
       font-size: 1.15rem !important;
       letter-spacing: -0.02em;
@@ -3518,10 +3531,11 @@
     .quote-card {
       position: relative;
       display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
       width: 100%;
-      gap: 8px;
+      gap: 8px 12px;
       margin-top: 18px;
-      padding: 20px 24px 20px 54px;
+      padding: 20px 24px;
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       background: var(--bg-card);
@@ -3537,9 +3551,9 @@
     }
 
     .quote-mark {
-      position: absolute;
-      top: 13px;
-      left: 18px;
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      align-self: start;
       color: var(--accent);
       font-family: Georgia, serif;
       font-size: 2.7rem;
@@ -3547,6 +3561,7 @@
     }
 
     .quote-copy {
+      grid-column: 2;
       font-size: 0.94rem;
       font-style: italic;
       line-height: 1.55;
@@ -3555,8 +3570,13 @@
 
     .quote-attribution,
     .quote-refresh {
+      grid-column: 2;
       color: var(--text-secondary);
       font-size: 0.76rem;
+    }
+
+    .quote-actions {
+      grid-column: 2;
     }
 
     .quote-refresh {
@@ -3585,8 +3605,13 @@
 
     @media (max-width: 600px) {
       .quote-card {
-        padding-left: 24px;
-        padding-right: 16px;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 8px 10px;
+        padding: 16px 16px;
+      }
+
+      .quote-mark {
+        font-size: 2.2rem;
       }
 
       .quote-actions {
@@ -3602,8 +3627,8 @@
 
     @media (max-width: 340px) {
       .quote-card {
-        padding-left: 8px;
-        padding-right: 8px;
+        grid-template-columns: 24px minmax(0, 1fr);
+        padding: 14px 10px;
       }
 
       .quote-actions {
@@ -6922,6 +6947,7 @@
       function renderChakraReflectionsContent(c) {
         const idx = Number(state.affirmationIndexByChakra[c.id] || 0) % c.affirmations.length;
         const phrase = c.affirmations[idx];
+        const nextPhrase = c.affirmations[(idx + 1) % c.affirmations.length];
         const remaining = chakraChallengeEndAt > Date.now()
           ? Math.ceil((chakraChallengeEndAt - Date.now()) / 1000)
           : 120;
@@ -6942,8 +6968,7 @@
                     <p class="carousel-phrase">"${phrase}"</p>
                   </div>
                   <div class="affirmation-face affirmation-face-back" aria-hidden="true">
-                    <span class="affirmation-back-title">Intenção afirmada</span>
-                    <span class="affirmation-back-text">Respire fundo e leve esta frase consigo.</span>
+                    <p class="carousel-phrase affirmation-next-phrase">"${nextPhrase}"</p>
                   </div>
                 </div>
               </div>
@@ -7010,24 +7035,40 @@
           if (affirmationFlip) {
             affirmationFlip.setAttribute("aria-pressed", "false");
             let suppressAffirmationClick = false;
-            const toggleAffirmationCard = () => {
+            let isNavigatingAffirmation = false;
+            const navigateAffirmation = (direction = 1) => {
+              if (isNavigatingAffirmation) return;
+              isNavigatingAffirmation = true;
+              const currentIndex = Number(state.affirmationIndexByChakra[c.id] || 0);
+              const nextIndex = (currentIndex + direction + c.affirmations.length) % c.affirmations.length;
+              const backPhrase = affirmationFlip.querySelector(".affirmation-next-phrase");
+              if (backPhrase) backPhrase.textContent = `"${c.affirmations[nextIndex]}"`;
+
+              const backFace = affirmationFlip.querySelector(".affirmation-face-back");
+              const frontFace = affirmationFlip.querySelector(".affirmation-face-front");
+              if (backFace) backFace.setAttribute("aria-hidden", "false");
+              if (frontFace) frontFace.setAttribute("aria-hidden", "true");
+              affirmationFlip.classList.add("is-flipped");
+              affirmationFlip.setAttribute("aria-pressed", "true");
+
+              window.setTimeout(() => {
+                state.affirmationIndexByChakra[c.id] = nextIndex;
+                saveState(state);
+                drawPopup();
+              }, 520);
+            };
+            const handleAffirmationActivation = () => {
               if (suppressAffirmationClick) {
                 suppressAffirmationClick = false;
                 return;
               }
-              affirmationFlip.classList.toggle("is-flipped");
-              const isFlipped = affirmationFlip.classList.contains("is-flipped");
-              affirmationFlip.setAttribute("aria-pressed", String(isFlipped));
-              const backFace = affirmationFlip.querySelector(".affirmation-face-back");
-              const frontFace = affirmationFlip.querySelector(".affirmation-face-front");
-              if (backFace) backFace.setAttribute("aria-hidden", String(!isFlipped));
-              if (frontFace) frontFace.setAttribute("aria-hidden", String(isFlipped));
+              navigateAffirmation(1);
             };
-            affirmationFlip.onclick = toggleAffirmationCard;
+            affirmationFlip.onclick = handleAffirmationActivation;
             affirmationFlip.onkeydown = (event) => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                toggleAffirmationCard();
+                handleAffirmationActivation();
               }
             };
 
@@ -7048,11 +7089,8 @@
               swipeStartY = null;
               if (!wasSwipe) return;
               suppressAffirmationClick = true;
-              const currentIndex = Number(state.affirmationIndexByChakra[c.id] || 0);
               const direction = deltaX < 0 ? 1 : -1;
-              state.affirmationIndexByChakra[c.id] = (currentIndex + direction + c.affirmations.length) % c.affirmations.length;
-              saveState(state);
-              drawPopup();
+              navigateAffirmation(direction);
             };
             affirmationFlip.onpointercancel = () => {
               swipeStartX = null;
@@ -7590,8 +7628,29 @@
         panel.style.width = `${Math.round(playerSize.width)}px`;
         panel.style.height = `${Math.round(playerSize.height)}px`;
         titleEl.textContent = normalizeUiCase("Reflexão após a meditação");
-        bodyEl.innerHTML = `<div class="reflection-content"><p class="reflection-quote" data-user-content>${escapeHTML(quote.text)}</p><p class="reflection-attribution" data-user-content>— ${escapeHTML(quote.attribution)}</p></div>`;
+        bodyEl.innerHTML = `
+          <div class="reflection-content">
+            <p class="reflection-quote" data-user-content>${escapeHTML(quote.text)}</p>
+            <p class="reflection-attribution" data-user-content>— ${escapeHTML(quote.attribution)}</p>
+            <div class="reflection-actions">
+              <button type="button" class="btn btn-sm" id="shareMeditationReflectionBtn">
+                <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+                ${state.language === "en" ? "Share reflection" : "Compartilhar reflexão"}
+              </button>
+            </div>
+          </div>`;
         localizeDOM(bodyEl);
+        const shareMeditationReflectionBtn = bodyEl.querySelector("#shareMeditationReflectionBtn");
+        if (shareMeditationReflectionBtn) {
+          shareMeditationReflectionBtn.onclick = async () => {
+            await createShareCard({
+              title: state.language === "en" ? "Reflection after meditation" : "Reflexão após a meditação",
+              subtitle: quote.attribution,
+              lines: [`“${quote.text}”`],
+              filename: "reflexao-pos-meditacao-chakra-sadhana.jpg"
+            });
+          };
+        }
         backdrop.classList.add("open");
       }
 
