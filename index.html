@@ -842,21 +842,73 @@
       gap: 12px;
     }
 
-    .carousel-phrase {
-      font-size: 1.15rem;
-      font-weight: 700;
+    .affirmation-flip {
+      width: 100%;
+      min-height: 190px;
+      perspective: 1200px;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .affirmation-flip:active { cursor: grabbing; }
+
+    .affirmation-flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 190px;
+      transform-style: preserve-3d;
+      transition: transform 520ms cubic-bezier(.2,.75,.25,1);
+    }
+
+    .affirmation-flip.is-flipped .affirmation-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .affirmation-face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 10px;
+      padding: 28px 24px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       text-align: center;
-      padding: 12px 6px;
+    }
+
+    .affirmation-face-back {
+      transform: rotateY(180deg);
+      background: var(--bg-surface);
+    }
+
+    .carousel-phrase {
+      margin: 0;
+      font-family: "Figtree", system-ui, sans-serif;
+      font-size: clamp(1.2rem, 4vw, 1.55rem);
+      line-height: 1.35;
+      font-weight: 700;
       color: var(--text-primary);
       text-wrap: balance;
     }
 
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .affirmation-back-title {
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .affirmation-back-text {
+      color: var(--text-secondary);
+      font-size: .92rem;
+    }
+
+    .affirmation-flip:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: var(--radius-lg);
     }
 
     /* Lista de meditação */
@@ -4010,7 +4062,6 @@
         ["Sintomas físicos e desequilíbrio", "Physical Symptoms & Imbalance"],
         ["Afirmações para cultivar equilíbrio", "Affirmations for balance"],
         ["Frase ", "Affirmation "],
-        ["Afirmar intenção", "Affirm intention"],
         ["Desafio diário de equilíbrio (2 min)", "Daily Balance Challenge (2 min)"],
         ["Iniciar 2 min", "Start 2 min"],
         ["Diário de reflexão", "Zen Journal"],
@@ -6885,9 +6936,16 @@
                 <strong>Afirmações para cultivar equilíbrio</strong>
                 <span>Frase ${idx + 1} / ${c.affirmations.length}</span>
               </div>
-              <div class="carousel-phrase">"${phrase}"</div>
-              <div class="carousel-controls">
-                <button type="button" class="btn btn-primary btn-sm" id="affirmNextBtn">Afirmar intenção</button>
+              <div class="affirmation-flip" id="affirmationFlip" role="button" tabindex="0" aria-label="Virar cartão da afirmação">
+                <div class="affirmation-flip-inner">
+                  <div class="affirmation-face affirmation-face-front" aria-hidden="false">
+                    <p class="carousel-phrase">"${phrase}"</p>
+                  </div>
+                  <div class="affirmation-face affirmation-face-back" aria-hidden="true">
+                    <span class="affirmation-back-title">Intenção afirmada</span>
+                    <span class="affirmation-back-text">Respire fundo e leve esta frase consigo.</span>
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -6948,13 +7006,57 @@
             };
           }
 
-          const affirmNextBtn = bodyEl.querySelector("#affirmNextBtn");
-          if (affirmNextBtn) {
-            affirmNextBtn.onclick = () => {
+          const affirmationFlip = bodyEl.querySelector("#affirmationFlip");
+          if (affirmationFlip) {
+            affirmationFlip.setAttribute("aria-pressed", "false");
+            let suppressAffirmationClick = false;
+            const toggleAffirmationCard = () => {
+              if (suppressAffirmationClick) {
+                suppressAffirmationClick = false;
+                return;
+              }
+              affirmationFlip.classList.toggle("is-flipped");
+              const isFlipped = affirmationFlip.classList.contains("is-flipped");
+              affirmationFlip.setAttribute("aria-pressed", String(isFlipped));
+              const backFace = affirmationFlip.querySelector(".affirmation-face-back");
+              const frontFace = affirmationFlip.querySelector(".affirmation-face-front");
+              if (backFace) backFace.setAttribute("aria-hidden", String(!isFlipped));
+              if (frontFace) frontFace.setAttribute("aria-hidden", String(isFlipped));
+            };
+            affirmationFlip.onclick = toggleAffirmationCard;
+            affirmationFlip.onkeydown = (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggleAffirmationCard();
+              }
+            };
+
+            let swipeStartX = null;
+            let swipeStartY = null;
+            affirmationFlip.onpointerdown = (event) => {
+              if (event.pointerType === "mouse" && event.button !== 0) return;
+              swipeStartX = event.clientX;
+              swipeStartY = event.clientY;
+              affirmationFlip.setPointerCapture?.(event.pointerId);
+            };
+            affirmationFlip.onpointerup = (event) => {
+              if (swipeStartX === null || swipeStartY === null) return;
+              const deltaX = event.clientX - swipeStartX;
+              const deltaY = event.clientY - swipeStartY;
+              const wasSwipe = Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25;
+              swipeStartX = null;
+              swipeStartY = null;
+              if (!wasSwipe) return;
+              suppressAffirmationClick = true;
               const currentIndex = Number(state.affirmationIndexByChakra[c.id] || 0);
-              state.affirmationIndexByChakra[c.id] = (currentIndex + 1) % c.affirmations.length;
+              const direction = deltaX < 0 ? 1 : -1;
+              state.affirmationIndexByChakra[c.id] = (currentIndex + direction + c.affirmations.length) % c.affirmations.length;
               saveState(state);
               drawPopup();
+            };
+            affirmationFlip.onpointercancel = () => {
+              swipeStartX = null;
+              swipeStartY = null;
             };
           }
 
